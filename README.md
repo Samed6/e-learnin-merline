@@ -14,8 +14,8 @@ En local : ouvrir `index.html` dans un navigateur.
 
 | Fichier | Contenu |
 | --- | --- |
-| `index.html` | Accueil de l'académie : formations en ligne, compte gratuit, formation en salle de janvier |
-| `formation.html` | Page de vente de la formation intensive de 4 jours en salle (11 au 14 janvier 2027) |
+| `index.html` | Accueil de l'académie : formations en ligne, compte gratuit, sessions en salle occasionnelles |
+| `formation.html` | Page de vente de la formation en ligne « Les bases de la coiffure afro » (4 parties), les autres formations en ligne et, à part, la prochaine session en salle |
 | `inscription.html` | Création d'un compte gratuit, avec Google ou avec prénom, nom, e-mail et mot de passe |
 | `contact.html` | Formulaire de contact et moyens de joindre l'école |
 | `espace.html` | L'application de l'élève (connexion, accueil, parcours, leçon vidéo, quiz, badges, catalogue, paiements, attestation) |
