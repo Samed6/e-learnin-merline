@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merline Académie, paiement</title>
+<meta name="claude:search" content="Maquette de la page de paiement d'un pack de formation de coiffure afro, en noir et or : récapitulatif du pack, choix entre payer en une fois ou en plusieurs fois, création du compte avec Google ou e-mail, puis confirmation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body class="page-paiement">
+
+<header class="tete">
+  <div class="g">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panneau">MENU <i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+    <a class="lien-tete cache-tel" href="formation.html">FORMATIONS</a>
+  </div>
+  <a href="index.html" aria-label="Merline Académie, accueil"><img class="logo-m" src="img/monogramme.png" alt="Merline Académie"></a>
+  <div class="d">
+    <a class="lien-tete cache-tel" href="espace.html#connexion">SE CONNECTER</a>
+    <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+  </div>
+</header>
+<nav class="panneau" id="panneau" aria-label="Menu">
+  <a href="inscription.html">Inscription <span>3 VIDÉOS OFFERTES</span></a>
+  <a href="espace.html#connexion">Espace élève <span>CONNEXION</span></a>
+  <a href="index.html">Accueil <span>L'ÉCOLE</span></a>
+  <a href="formation.html">Formations <span>EN LIGNE</span></a>
+  <a href="packs.html">Les packs <span>TARIFS</span></a>
+  <a href="formation.html#merline">La formatrice <span>MERLINE</span></a>
+  <a href="contact.html">Contact <span>PARIS 10E</span></a>
+</nav>
+
+<main class="p-page">
+  <section class="band" style="padding-top:110px">
+    <div class="wrap pay">
+      <aside class="pay-recap" aria-label="Ton pack">
+        <span class="etq">TON PACK</span>
+        <h1 id="pay-nom">Pack Pro</h1>
+        <p class="sable" id="pay-desc">Trois formations pour élargir ta carte.</p>
+        <ul id="pay-liste" class="pay-liste"></ul>
+        <fieldset class="pay-modes">
+          <legend>Comment veux-tu payer ?</legend>
+          <label><input type="radio" name="mode" value="une" checked><span><b>En une fois</b><small>Tout s'ouvre tout de suite, accès à vie</small><i class="or">Prix à définir</i></span></label>
+          <label><input type="radio" name="mode" value="mois"><span><b>Chaque mois</b><small>Chaque paiement ouvre la partie suivante</small><i class="or">À définir / mois</i></span></label>
+          <label><input type="radio" name="mode" value="deux"><span><b>Toutes les 2 semaines</b><small>Chaque paiement ouvre la partie suivante</small><i class="or">À définir / 2 semaines</i></span></label>
+        </fieldset>
+        <a class="lien-or" href="packs.html" style="font-size:14px">Changer de pack</a>
+      </aside>
+      <div class="pay-form">
+        <form class="formu" id="f-pay">
+          <h2>Crée ton compte et paie</h2>
+          <a class="btn-google" href="#" id="pay-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</a>
+          <div class="ou"><span>ou avec ton e-mail</span></div>
+          <div class="champs-2">
+            <div class="champ"><label for="p-prenom">Prénom</label><input id="p-prenom" type="text" autocomplete="given-name" required placeholder="Ton prénom"></div>
+            <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" type="text" autocomplete="family-name" required placeholder="Ton nom"></div>
+          </div>
+          <div class="champ"><label for="p-mail">Adresse e-mail</label><input id="p-mail" type="email" autocomplete="email" required placeholder="ton@adresse.fr"></div>
+          <div class="champ"><label for="p-mdp">Mot de passe</label><input id="p-mdp" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères au moins"></div>
+          <div class="pay-total"><span>À payer aujourd'hui</span><b class="or" id="pay-total">Prix à définir</b></div>
+          <label class="case-i"><input type="checkbox" id="p-cgv" required> J'accepte les conditions de vente de Merline Académie</label>
+          <button class="btn btn-or btn-large" type="submit">Payer</button>
+          <p class="petit sable" style="margin:0;font-size:13px">Tu passes ensuite sur la page de paiement sécurisée du prestataire, à choisir. Rien n'est débité dans cette maquette.</p>
+        </form>
+        <div class="fait" id="pay-ok" hidden>
+          <img src="img/badges/diplome.png" alt="">
+          <h2>C'est payé, <span class="or" id="pay-qui">bienvenue</span>.</h2>
+          <p class="sable">Ton compte est créé et ton pack est ouvert. Tu reçois aussi un e-mail avec ta facture.</p>
+          <a class="btn btn-or" href="espace.html#achat-ok">Ouvrir mon espace</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="haut-pied">
+      <p class="t">Reçois les dates des prochaines sessions avant tout le monde.</p>
+      <form class="lettre">
+        <label for="mail">Ton adresse e-mail</label>
+        <input id="mail" type="email" autocomplete="email" placeholder="ton@adresse.fr">
+        <button class="btn btn-ligne" type="submit">Recevoir les dates</button>
+        <span class="msg" aria-live="polite"></span>
+      </form>
+    </div>
+    <div class="cols">
+      <div><h4>L'ÉCOLE</h4><a href="formation.html">Formations</a><a href="formation.html#merline">La formatrice</a><a href="index.html#formations">Financement</a></div>
+      <div><h4>CONTACT</h4><a href="contact.html">Paris 10e</a><a href="contact.html">WhatsApp</a><a href="contact.html">Facebook</a></div>
+      <div><h4>AIDE</h4><a href="espace.html#connexion">Espace élève</a><a href="formation.html#questions">Questions fréquentes</a><a href="contact.html">Parler à l'école</a></div>
+      <div><h4>INFOS</h4><a href="contact.html">Mentions légales</a><a href="contact.html">Conditions de vente</a></div>
+    </div>
+    <div class="fin">
+      <img src="img/nom.png" alt="Merline Académie">
+      <p class="note">Maquette du 28 décembre 2026. Photos tirées des vidéos de la campagne de janvier, à remplacer par les fichiers d'origine.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=9"></script>
+<script src="paiement.js?v=9"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

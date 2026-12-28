@@ -16,6 +16,8 @@ En local : ouvrir `index.html` dans un navigateur.
 | --- | --- |
 | `index.html` | Accueil de l'académie : formations en ligne, compte gratuit, sessions en salle occasionnelles |
 | `formation.html` | Page de vente de la formation en ligne « Les bases de la coiffure afro » (4 parties), les autres formations en ligne et, à part, la prochaine session en salle |
+| `packs.html` | Les packs (Essentiel, Pro, Intégral), leur contenu, un tableau qui les compare, et un bouton pour payer chaque pack |
+| `paiement.html` | Paiement direct d'un pack : récapitulatif, en une fois ou en plusieurs fois, création du compte avec Google ou e-mail |
 | `inscription.html` | Création d'un compte gratuit, avec Google ou avec prénom, nom, e-mail et mot de passe |
 | `contact.html` | Formulaire de contact et moyens de joindre l'école |
 | `espace.html` | L'application de l'élève (connexion, accueil, parcours, leçon vidéo, quiz, badges, catalogue, paiements, attestation) |
@@ -24,6 +26,7 @@ Dans `espace.html`, le bouton « Écrans de la maquette » en bas à droite list
 
 ## Ce que la maquette fixe
 
+- Packs : le visiteur peut payer un pack directement depuis les pages publiques, son compte se crée pendant le paiement. Contenu et prix des packs à confirmer avec Merline.
 - Compte gratuit : les 3 premières vidéos de chaque formation sont offertes. L'achat se fait ensuite depuis l'espace élève (fenêtre de bienvenue, fenêtre après une vidéo offerte, bandeau sur l'accueil).
 - Paiement d'une formation en une fois (accès à vie) ou en plusieurs fois (chaque mois ou toutes les 2 semaines, chaque paiement ouvre la partie suivante). Le prestataire de paiement reste à choisir.
 - Parcours en chemin de leçons, points, paliers et badges symboliques.
@@ -35,7 +38,7 @@ Noir `#0B0906`, brun `#1C150C`, or `#E8B12A` (dégradé `#F8D46A` vers `#C9921A`
 
 ## Fichiers
 
-- `style.css`, `app.js` : pages publiques. `insc.js` : inscription. `contact.js` : contact.
+- `style.css`, `app.js` : pages publiques. `insc.js` : inscription. `contact.js` : contact. `paiement.js` : paiement d'un pack.
 - `espace.css`, `espace.js` : espace élève.
 - `img/` : photos tirées des vidéos de la campagne de janvier (à remplacer par les fichiers d'origine) et captures de l'application.
 - `img/badges/` : images des badges, tirées de [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft (licence MIT, voir `img/badges/LICENCE-fluentui-emoji.txt`), recolorées en or.

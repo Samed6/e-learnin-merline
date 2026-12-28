@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="page-vente">
 
@@ -19,7 +19,7 @@
   </div>
   <a href="index.html" aria-label="Merline Académie, accueil"><img class="logo-m" src="img/monogramme.png" alt="Merline Académie"></a>
   <div class="d">
-    <a class="lien-tete cache-tel" href="#offre">TARIFS</a>
+    <a class="lien-tete cache-tel" href="packs.html">PACKS</a>
     <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
   </div>
 </header>
@@ -29,6 +29,7 @@
   <a href="index.html">Accueil <span>L'ÉCOLE</span></a>
   <a href="#programme">Le programme <span>4 PARTIES</span></a>
   <a href="#autres">Les formations <span>EN LIGNE</span></a>
+  <a href="packs.html">Les packs <span>TARIFS</span></a>
   <a href="#plateforme">La plateforme <span>BADGES</span></a>
   <a href="#merline">La formatrice <span>MERLINE</span></a>
   <a href="#questions">Questions <span>AIDE</span></a>
@@ -282,15 +283,67 @@
           </ul>
         </div>
         <div class="d">
-          <span class="sable" style="font-size:14px">Choisis comment payer, depuis ton espace</span>
+          <span class="sable" style="font-size:14px">Choisis comment payer</span>
           <div class="modes">
             <div class="mode"><b>En une fois</b><span class="prix or">À définir</span><small>Tout s'ouvre tout de suite, avec l'accès à vie.</small></div>
             <div class="mode"><b>En plusieurs fois</b><span class="prix or">À définir</span><small>Chaque mois ou toutes les 2 semaines. Chaque paiement ouvre la partie suivante.</small></div>
           </div>
-          <a class="btn btn-or" href="inscription.html">Commencer gratuitement</a>
-          <p class="sable" style="font-size:14px;margin:0">Tu commences par les 3 vidéos offertes, tu paies seulement si tu veux la suite.</p>
+          <a class="btn btn-or" href="paiement.html?pack=essentiel">Payer cette formation</a>
+          <a class="btn btn-ligne" href="inscription.html">Commencer gratuitement</a>
+          <p class="sable" style="font-size:14px;margin:0">Tu peux aussi commencer par les 3 vidéos offertes et payer plus tard depuis ton espace.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Les packs -->
+  <section class="band brun" id="packs">
+    <div class="wrap">
+      <div class="centre">
+        <span class="etq">OU PRENDS UN PACK</span>
+        <h2 style="margin-top:14px">Plusieurs formations, <span class="or ital">un seul paiement.</span></h2>
+      </div>
+      <div class="packs">
+        <article class="pack">
+          <span class="p-nom">Essentiel</span>
+          <h3>Une formation pour démarrer</h3>
+          <div class="p-prix"><b class="or">Prix à définir</b><small>en une fois, ou en plusieurs fois</small></div>
+          <ul>
+            <li>Les bases de la coiffure afro : 4 parties, 15 leçons</li>
+            <li>Les quiz, les points et les badges</li>
+            <li>Ton attestation de formation</li>
+            <li>L'accès à vie une fois tout payé</li>
+          </ul>
+          <a class="btn btn-ligne" href="paiement.html?pack=essentiel">Payer ce pack</a>
+        </article>
+        <article class="pack vedette">
+          <span class="p-ruban">Le plus choisi</span>
+          <span class="p-nom">Pro</span>
+          <h3>Trois formations pour élargir ta carte</h3>
+          <div class="p-prix"><b class="or">Prix à définir</b><small>en une fois, ou en plusieurs fois</small></div>
+          <ul>
+            <li>Tout le pack Essentiel</li>
+            <li>Coloration sur cheveux afro</li>
+            <li>Locks : création et entretien</li>
+            <li>Les vidéos bonus de Merline</li>
+            <li>Tes questions à Merline, réponse en priorité</li>
+          </ul>
+          <a class="btn btn-or" href="paiement.html?pack=pro">Payer ce pack</a>
+        </article>
+        <article class="pack">
+          <span class="p-nom">Intégral</span>
+          <h3>Toute l'académie, même les prochaines formations</h3>
+          <div class="p-prix"><b class="or">Prix à définir</b><small>en une fois, ou en plusieurs fois</small></div>
+          <ul>
+            <li>Toutes les formations en ligne, présentes et à venir</li>
+            <li>Les vidéos bonus et les fiches pratiques</li>
+            <li>Une réservation en avance pour les sessions en salle</li>
+            <li>Toutes tes attestations</li>
+          </ul>
+          <a class="btn btn-ligne" href="paiement.html?pack=integral">Payer ce pack</a>
+        </article>
+      </div>
+      <p class="packs-note">Pas encore décidée ? <a class="lien-or" href="inscription.html">Commence avec 3 vidéos offertes</a>, sans carte bancaire. Le contenu et les prix des packs sont des exemples à confirmer avec Merline.</p>
     </div>
   </section>
 
@@ -376,7 +429,7 @@
   <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
 </div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

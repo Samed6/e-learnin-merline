@@ -603,3 +603,53 @@ a.ct-carte:hover{border-color:rgba(232,177,42,.5)}
 }
 @media(prefers-reduced-motion:reduce){.h-play,.h-gain{animation:none}}
 .h-texte .btn-large{width:auto;padding:0 34px}
+
+/* Packs */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;align-items:stretch}
+.pack{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px 24px 24px;border-radius:26px;background:rgba(244,238,228,.04);border:1px solid rgba(244,238,228,.14)}
+.pack.vedette{background:linear-gradient(170deg,rgba(232,177,42,.2),rgba(28,21,12,.95) 55%);border:1px solid rgba(232,177,42,.7);box-shadow:0 30px 60px -30px rgba(232,177,42,.45);transform:translateY(-10px)}
+.p-ruban{position:absolute;top:-13px;left:24px;padding:6px 14px;border-radius:999px;background:var(--degrade);color:var(--encre);font:800 12px var(--police)}
+.p-nom{font:600 12px var(--cap);letter-spacing:.24em;color:var(--or);text-transform:uppercase}
+.pack h3{font-size:22px;line-height:1.2;margin:0}
+.p-prix{display:grid;gap:2px;padding:14px 0;border-block:1px solid rgba(244,238,228,.1)}
+.p-prix b{font:800 26px var(--police)}
+.p-prix small{color:var(--sable);font-size:13px}
+.pack ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start;font-size:15px}
+.pack li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.pack li::before{content:"✓";color:var(--or);font-weight:800}
+.pack .btn{width:100%}
+.packs-note{text-align:center;color:var(--sable);font-size:14px;margin:26px auto 0;max-width:640px}
+.band.ivoire .pack{background:#fff;border-color:#e7dccb;color:var(--encre)}
+.p-table-c{overflow-x:auto;border-radius:20px;border:1px solid rgba(244,238,228,.12)}
+.p-table{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
+.p-table th,.p-table td{padding:14px 16px;text-align:center;border-bottom:1px solid rgba(244,238,228,.08)}
+.p-table thead th{font:800 16px var(--police);color:var(--creme)}
+.p-table tbody th{text-align:left;font-weight:600;color:var(--creme)}
+.p-table td{color:var(--or-clair);font-weight:700}
+.p-table .v{background:rgba(232,177,42,.08)}
+.p-page{padding-top:0}
+.page-packs .ct-haut{padding-top:110px}
+/* Paiement */
+.pay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pay-recap{position:sticky;top:100px;display:grid;gap:12px;padding:28px;border-radius:26px;background:linear-gradient(170deg,rgba(232,177,42,.16),rgba(28,21,12,.95) 60%);border:1px solid rgba(232,177,42,.5)}
+.pay-recap h1{font-size:clamp(32px,4vw,48px);margin:0}
+.pay-recap p{margin:0}
+.pay-liste{list-style:none;margin:4px 0;padding:0;display:grid;gap:8px;font-size:15px}
+.pay-liste li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.pay-liste li::before{content:"✓";color:var(--or);font-weight:800}
+.pay-modes{border:0;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pay-modes legend{font-weight:800;margin-bottom:10px;padding:0}
+.pay-modes label{cursor:pointer}
+.pay-modes input{position:absolute;opacity:0;pointer-events:none}
+.pay-modes label>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(244,238,228,.18);background:rgba(11,9,6,.5)}
+.pay-modes b{font-size:16px}
+.pay-modes small{grid-column:1;color:var(--sable);font-size:13px}
+.pay-modes i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800;font-size:14px}
+.pay-modes input:checked+span{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.pay-modes input:focus-visible+span{outline:2px solid var(--or-clair);outline-offset:2px}
+.pay-form{padding:clamp(20px,3vw,34px);border-radius:26px;background:var(--brun);border:1px solid rgba(244,238,228,.12)}
+.pay-form h2{font-size:26px;margin:0}
+.pay-total{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(232,177,42,.1);font-weight:700}
+.pay-total b{font-size:18px}
+@media(max-width:900px){.packs{grid-template-columns:minmax(0,1fr)}.pack.vedette{transform:none}.pay{grid-template-columns:minmax(0,1fr)}.pay-recap{position:static}}
+.formu[hidden]{display:none}
