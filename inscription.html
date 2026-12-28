@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merline Académie, inscription</title>
+<meta name="claude:search" content="Maquette de la page d'inscription d'une école de coiffure afro, en noir et or. À gauche, le nom en grand, la formatrice et des badges dorés ; à droite, un compte gratuit à créer avec Google ou avec son e-mail, 3 vidéos offertes et sans carte bancaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-insc">
+
+<header class="tete">
+  <div class="g">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panneau">MENU <i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+    <a class="lien-tete cache-tel" href="index.html">ACCUEIL</a>
+  </div>
+  <a href="index.html" aria-label="Merline Académie, accueil"><img class="logo-m" src="img/monogramme.png" alt="Merline Académie"></a>
+  <div class="d">
+    <a class="lien-tete cache-tel" href="espace.html#connexion">SE CONNECTER</a>
+  </div>
+</header>
+<nav class="panneau" id="panneau" aria-label="Menu">
+  <a href="index.html">Accueil <span>L'ÉCOLE</span></a>
+  <a href="formation.html">Formation en salle <span>JANVIER 2027</span></a>
+  <a href="espace.html#connexion">Espace élève <span>CONNEXION</span></a>
+  <a href="contact.html">Contact <span>PARIS 10E</span></a>
+</nav>
+
+<main class="insc">
+  <section class="insc-scene" aria-hidden="true">
+    <div class="nom or">MERLINE</div>
+    <img class="fig" src="img/merline-detouree.webp" alt="">
+    <img class="fb b1" src="img/badges/diagnostic.png" alt="">
+    <img class="fb b2" src="img/badges/prothese.png" alt="">
+    <img class="fb b3" src="img/badges/serie.png" alt="">
+    <ul class="atouts">
+      <li><b>3 vidéos offertes</b>dans chaque formation</li>
+      <li><b>Sans carte bancaire</b>pour le compte gratuit</li>
+      <li><b>Avec Google</b>en un seul clic</li>
+    </ul>
+  </section>
+
+  <section class="insc-form" aria-labelledby="t-insc">
+    <span class="etq">INSCRIPTION GRATUITE</span>
+    <h1 id="t-insc">Rejoins <span class="or ital">l'académie.</span></h1>
+    <p class="sable">Crée ton compte en quelques secondes. Les 3 premières vidéos de chaque formation sont offertes, sans carte bancaire.</p>
+    <a class="btn-google" href="espace.html#essai"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</a>
+    <div class="ou"><span>ou avec ton e-mail</span></div>
+    <form class="formu" id="f-gratuit">
+      <div class="champs-2">
+        <div class="champ"><label for="g-prenom">Prénom</label><input id="g-prenom" type="text" autocomplete="given-name" required placeholder="Ton prénom"></div>
+        <div class="champ"><label for="g-nom">Nom</label><input id="g-nom" type="text" autocomplete="family-name" required placeholder="Ton nom"></div>
+      </div>
+      <div class="champ"><label for="g-mail">Adresse e-mail</label><input id="g-mail" type="email" autocomplete="email" required placeholder="ton@adresse.fr"></div>
+      <div class="champ"><label for="g-mdp">Mot de passe</label><div class="mdp"><input id="g-mdp" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères au moins"><button type="button" class="voir" aria-label="Afficher le mot de passe" aria-pressed="false">Voir</button></div></div>
+      <label class="case-i"><input type="checkbox" id="g-cgu" required> J'accepte les conditions d'utilisation de Merline Académie</label>
+      <button class="btn btn-or btn-large" type="submit">Inscris-toi</button>
+      <p class="petit">Déjà un compte&nbsp;? <a class="lien-or" href="espace.html#connexion">Connecte-toi</a></p>
+    </form>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script src="insc.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

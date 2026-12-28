@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merline Académie, contact</title>
+<meta name="claude:search" content="Maquette de la page contact d'une école de coiffure afro, en noir et or : formulaire de contact avec nom, prénom, e-mail, téléphone, sujet et message, plus les moyens de joindre l'école (WhatsApp, e-mail, adresse à Paris 10e, Facebook) et trois réponses rapides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-contact">
+
+<header class="tete">
+  <div class="g">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panneau">MENU <i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+    <a class="lien-tete cache-tel" href="formation.html">FORMATIONS</a>
+  </div>
+  <a href="index.html" aria-label="Merline Académie, accueil"><img class="logo-m" src="img/monogramme.png" alt="Merline Académie"></a>
+  <div class="d">
+    <a class="lien-tete cache-tel" href="espace.html#connexion">SE CONNECTER</a>
+    <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+  </div>
+</header>
+<nav class="panneau" id="panneau" aria-label="Menu">
+  <a href="inscription.html">Inscription <span>3 VIDÉOS OFFERTES</span></a>
+  <a href="espace.html#connexion">Espace élève <span>CONNEXION</span></a>
+  <a href="index.html">Accueil <span>L'ÉCOLE</span></a>
+  <a href="formation.html">Formations <span>JANVIER 2027</span></a>
+  <a href="formation.html#merline">La formatrice <span>MERLINE</span></a>
+  <a href="contact.html">Contact <span>PARIS 10E</span></a>
+</nav>
+
+<main class="contact">
+  <section class="ct-haut">
+    <div class="wrap">
+      <span class="etq">CONTACT</span>
+      <h1>Parle à <span class="or ital">l'école.</span></h1>
+      <p class="sable">Une question sur une formation, un paiement ou ton espace élève ? Écris-nous, Merline ou son équipe te répond sous 48 heures, du lundi au vendredi.</p>
+    </div>
+  </section>
+
+  <section class="ct-corps">
+    <div class="wrap ct-grille">
+      <form class="formu ct-form" id="f-contact">
+        <div class="champs-2">
+          <div class="champ"><label for="c-prenom">Prénom</label><input id="c-prenom" type="text" autocomplete="given-name" required placeholder="Ton prénom"></div>
+          <div class="champ"><label for="c-nom">Nom</label><input id="c-nom" type="text" autocomplete="family-name" required placeholder="Ton nom"></div>
+        </div>
+        <div class="champs-2">
+          <div class="champ"><label for="c-mail">Adresse e-mail</label><input id="c-mail" type="email" autocomplete="email" required placeholder="ton@adresse.fr"></div>
+          <div class="champ"><label for="c-tel">Téléphone <small>(facultatif)</small></label><input id="c-tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+        </div>
+        <fieldset class="sujets">
+          <legend>C'est à propos de</legend>
+          <label><input type="radio" name="sujet" value="ligne" checked><span>Les formations en ligne</span></label>
+          <label><input type="radio" name="sujet" value="salle"><span>La formation en salle de janvier</span></label>
+          <label><input type="radio" name="sujet" value="paiement"><span>Un paiement ou un financement</span></label>
+          <label><input type="radio" name="sujet" value="espace"><span>Mon espace élève</span></label>
+          <label><input type="radio" name="sujet" value="autre"><span>Autre chose</span></label>
+        </fieldset>
+        <div class="champ"><label for="c-msg">Ton message</label><textarea id="c-msg" rows="6" required placeholder="Dis-nous tout, on lit chaque message."></textarea></div>
+        <label class="case-i"><input type="checkbox" id="c-ok" required> J'accepte que Merline Académie utilise mes coordonnées pour me répondre</label>
+        <button class="btn btn-or btn-large" type="submit">Envoyer mon message</button>
+        <div class="fait ct-fait" id="ct-fait" hidden>
+          <img src="img/badges/premier.png" alt="">
+          <div><b>Message bien reçu, <span id="ct-qui">merci</span>.</b><span class="sable">On te répond par e-mail sous 48 heures. Pour une question urgente, écris-nous sur WhatsApp.</span></div>
+        </div>
+      </form>
+
+      <aside class="ct-infos" aria-label="Autres moyens de nous joindre">
+        <a class="ct-carte wa" href="#f-contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span><span><b>WhatsApp</b>La réponse la plus rapide <i class="confirmer">numéro à confirmer</i></span></a>
+        <a class="ct-carte" href="#f-contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>E-mail</b>Pour les factures et les attestations <i class="confirmer">adresse à confirmer</i></span></a>
+        <div class="ct-carte"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><b>Le salon, Paris 10e</b>Pour la formation en salle, sur rendez-vous <i class="confirmer">adresse à confirmer</i></span></div>
+        <a class="ct-carte" href="#f-contact"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.3 2 10.8 3.4 10.8 6v2H8.3v3.3h2.5V22H14V11.3h2.6l.4-3.3H14Z"/></svg></span><span><b>Facebook</b>La page de Merline Djounzo, 50 000 abonnés</span></a>
+        <figure class="ct-photo"><img src="img/merline-travail.jpg" alt="Merline Djounzo au travail dans son salon"><figcaption>« Chaque message reçoit une réponse. » <b>Merline</b></figcaption></figure>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ct-faq">
+    <div class="wrap">
+      <span class="etq">AVANT D'ÉCRIRE</span>
+      <h2>Les questions qu'on reçoit le plus</h2>
+      <div class="ct-q">
+        <details><summary>Je peux essayer avant de payer ?</summary><p>Oui. Crée ton compte gratuit, les 3 premières vidéos de chaque formation sont offertes, sans carte bancaire.</p></details>
+        <details><summary>Je peux payer en plusieurs fois ?</summary><p>Oui. Tu choisis sur la fiche de la formation : en une fois avec l'accès à vie, ou chaque mois, ou toutes les 2 semaines.</p></details>
+        <details><summary>Je n'arrive plus à me connecter.</summary><p>Sur l'écran de connexion, touche « Mot de passe oublié », tu reçois un lien par e-mail. Si ça ne marche pas, écris-nous avec le sujet « Mon espace élève ».</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="haut-pied">
+      <p class="t">Reçois les dates des prochaines sessions avant tout le monde.</p>
+      <form class="lettre">
+        <label for="mail">Ton adresse e-mail</label>
+        <input id="mail" type="email" autocomplete="email" placeholder="ton@adresse.fr">
+        <button class="btn btn-ligne" type="submit">Recevoir les dates</button>
+        <span class="msg" aria-live="polite"></span>
+      </form>
+    </div>
+    <div class="cols">
+      <div><h4>L'ÉCOLE</h4><a href="formation.html">Formations</a><a href="formation.html#merline">La formatrice</a><a href="index.html#formations">Financement</a></div>
+      <div><h4>CONTACT</h4><a href="contact.html">Paris 10e</a><a href="contact.html">WhatsApp</a><a href="contact.html">Facebook</a></div>
+      <div><h4>AIDE</h4><a href="espace.html#connexion">Espace élève</a><a href="formation.html#questions">Questions fréquentes</a><a href="contact.html">Parler à l'école</a></div>
+      <div><h4>INFOS</h4><a href="contact.html">Mentions légales</a><a href="contact.html">Conditions de vente</a></div>
+    </div>
+    <div class="fin">
+      <img src="img/nom.png" alt="Merline Académie">
+      <p class="note">Maquette du 28 décembre 2026. Photos tirées des vidéos de la campagne de janvier, à remplacer par les fichiers d'origine.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="contact.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

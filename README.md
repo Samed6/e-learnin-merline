@@ -1,0 +1,45 @@
+# Merline Académie : maquette de la plateforme
+
+Maquette cliquable de la plateforme de formation de Merline Académie, l'école de coiffure afro de Merline Djounzo (Paris 10e). Elle montre les pages publiques et l'espace élève avant le développement.
+
+C'est une maquette en HTML, CSS et JavaScript, sans serveur : aucun formulaire n'envoie de données, aucun paiement n'est réel. Les prénoms, chiffres et messages sont des exemples.
+
+## Voir la maquette
+
+En ligne : https://samed6.github.io/e-learnin-merline/
+
+En local : ouvrir `index.html` dans un navigateur.
+
+## Les pages
+
+| Fichier | Contenu |
+| --- | --- |
+| `index.html` | Accueil de l'académie : formations en ligne, compte gratuit, formation en salle de janvier |
+| `formation.html` | Page de vente de la formation intensive de 4 jours en salle (11 au 14 janvier 2027) |
+| `inscription.html` | Création d'un compte gratuit, avec Google ou avec prénom, nom, e-mail et mot de passe |
+| `contact.html` | Formulaire de contact et moyens de joindre l'école |
+| `espace.html` | L'application de l'élève (connexion, accueil, parcours, leçon vidéo, quiz, badges, catalogue, paiements, attestation) |
+
+Dans `espace.html`, le bouton « Écrans de la maquette » en bas à droite liste tous les écrans dans l'ordre du parcours de l'élève.
+
+## Ce que la maquette fixe
+
+- Compte gratuit : les 3 premières vidéos de chaque formation sont offertes. L'achat se fait ensuite depuis l'espace élève (fenêtre de bienvenue, fenêtre après une vidéo offerte, bandeau sur l'accueil).
+- Paiement d'une formation en une fois (accès à vie) ou en plusieurs fois (chaque mois ou toutes les 2 semaines, chaque paiement ouvre la partie suivante). Le prestataire de paiement reste à choisir.
+- Parcours en chemin de leçons, points, paliers et badges symboliques.
+- Menu mobile en pilule flottante sur les pages publiques et barre flottante avec un bouton central « Continuer » dans l'espace élève.
+
+## Charte
+
+Noir `#0B0906`, brun `#1C150C`, or `#E8B12A` (dégradé `#F8D46A` vers `#C9921A`), ivoire `#FBF6F1`, crème `#F4EEE4`, sable `#B9AE9C`. Polices Plus Jakarta Sans et Cinzel (Google Fonts). L'or est réservé aux grands titres et au bouton « Inscris-toi ».
+
+## Fichiers
+
+- `style.css`, `app.js` : pages publiques. `insc.js` : inscription. `contact.js` : contact.
+- `espace.css`, `espace.js` : espace élève.
+- `img/` : photos tirées des vidéos de la campagne de janvier (à remplacer par les fichiers d'origine) et captures de l'application.
+- `img/badges/` : images des badges, tirées de [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft (licence MIT, voir `img/badges/LICENCE-fluentui-emoji.txt`), recolorées en or.
+
+## Suite prévue
+
+Front en React installable (PWA) et back en Laravel, dans deux dépôts séparés, mise en ligne sur Hostinger.

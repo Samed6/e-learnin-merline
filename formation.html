@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merline Académie, formation de janvier</title>
+<meta name="claude:search" content="Maquette de la page de vente d'une formation intensive de coiffure afro de 4 jours, en noir, or et ivoire. À l'ouverture, une photo s'agrandit entre les mots 4 JOURS au fil du défilement. On parcourt les journées dans un défilé horizontal, on écrit son prénom sur une attestation, on gagne des badges sur un téléphone d'exemple, puis on s'inscrit. Style page produit de luxe, façon magazine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-vente">
+
+<header class="tete">
+  <div class="g">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panneau">MENU <i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+    <a class="lien-tete cache-tel" href="#programme">PROGRAMME</a>
+  </div>
+  <a href="index.html" aria-label="Merline Académie, accueil"><img class="logo-m" src="img/monogramme.png" alt="Merline Académie"></a>
+  <div class="d">
+    <a class="lien-tete cache-tel" href="#questions">QUESTIONS</a>
+    <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+  </div>
+</header>
+<nav class="panneau" id="panneau" aria-label="Menu">
+  <a href="inscription.html">Inscription <span>3 VIDÉOS OFFERTES</span></a>
+  <a href="espace.html#connexion">Espace élève <span>CONNEXION</span></a>
+  <a href="index.html">Accueil <span>L'ÉCOLE</span></a>
+  <a href="#programme">Le programme <span>4 JOURS</span></a>
+  <a href="#plateforme">La plateforme <span>BADGES</span></a>
+  <a href="#merline">La formatrice <span>MERLINE</span></a>
+  <a href="#questions">Questions <span>AIDE</span></a>
+  <a href="contact.html">Contact <span>PARIS 10E</span></a>
+</nav>
+
+<main>
+  <!-- Ouverture : la photo s'agrandit entre les mots -->
+  <section class="ouverture" aria-labelledby="titre">
+    <div class="scene">
+      <div class="mots or" aria-hidden="true"><span>4</span><span>JOURS</span></div>
+      <div class="cadre"><img src="img/merline-travail.jpg" alt="Merline Djounzo en plein démêlage, gants noirs"></div>
+      <div class="texte">
+        <span class="etq">FORMATION INTENSIVE EN SALLE · PARIS 10E</span>
+        <h1 id="titre">4 jours pour maîtriser la coiffure <span class="or ital">afro.</span></h1>
+        <p>Diagnostic capillaire, démêlage, extensions brésiliennes, prothèse capillaire et gestion du salon. Avec Merline Djounzo, plus de 20 ans d'expérience.</p>
+        <div class="actions">
+          <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+          <a class="btn btn-ligne" href="#programme">Voir le programme</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="infos">
+      <div><small>DATES</small><b>11 au 14 janv. 2027</b></div>
+      <div><small>LIEU</small><b>Paris 10e</b></div>
+      <div><small>FORMAT</small><b>4 jours en salle</b></div>
+      <div><small>À LA FIN</small><b>Ton attestation</b></div>
+      <div><small>DÉBUT DANS</small><b class="or">J-<span data-j>14</span></b></div>
+    </div>
+  </div>
+
+  <div class="ruban" aria-hidden="true">
+    <div class="piste-r"><span>Lundi : diagnostic et démêlage</span><i>✦</i><span>Mardi : extensions brésiliennes</span><i>✦</i><span>Mercredi : prothèse capillaire</span><i>✦</i><span>Jeudi : gestion du salon</span><i>✦</i><span>Lundi : diagnostic et démêlage</span><i>✦</i><span>Mardi : extensions brésiliennes</span><i>✦</i><span>Mercredi : prothèse capillaire</span><i>✦</i><span>Jeudi : gestion du salon</span><i>✦</i></div>
+  </div>
+
+  <!-- Phrase avec images -->
+  <section class="band">
+    <div class="wrap">
+      <p class="phrase">Tu apprends <span class="pil"><img src="img/merline-travail.jpg" alt="Merline pendant un démêlage"></span> à lire le cheveu, <span class="pil"><img src="img/geste.jpg" alt="Les mains pendant une pose"></span> à poser proprement <span class="doux">et à faire tourner</span> <span class="pil"><img src="img/salon.jpg" alt="L'accueil du salon"></span> <span class="doux">ton salon.</span></p>
+    </div>
+  </section>
+
+  <!-- Les 4 jours -->
+  <section class="band brun" id="programme">
+    <div class="wrap">
+      <div class="jours-tete">
+        <div>
+          <span class="etq">AU PROGRAMME</span>
+          <h2 style="margin-top:14px">4 jours, <span class="or ital">un geste après l'autre.</span></h2>
+        </div>
+        <div class="nav-jours">
+          <div class="index" aria-label="Choisir un jour">
+            <button type="button" aria-current="true" aria-label="Jour 1">1</button>
+            <button type="button" aria-current="false" aria-label="Jour 2">2</button>
+            <button type="button" aria-current="false" aria-label="Jour 3">3</button>
+            <button type="button" aria-current="false" aria-label="Jour 4">4</button>
+          </div>
+          <div class="fleches">
+            <button class="prec" type="button" aria-label="Jour précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="suiv" type="button" aria-label="Jour suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap" style="padding-right:0">
+      <div class="rail" tabindex="0" aria-label="Les 4 jours de formation">
+        <article class="jour">
+          <div class="ph"><img src="img/merline-travail.jpg" alt="Merline en plein démêlage"><span class="heure">Lundi 11 janvier</span></div>
+          <div class="txt">
+            <span class="num or">1</span>
+            <h3>Diagnostic capillaire et démêlage</h3>
+            <p class="sable">Lire le cuir chevelu, choisir le bon geste.</p>
+            <ul><li>Observer la matière et le cuir chevelu</li><li>Choisir les soins avant la pose</li><li>Démêler sans casser</li></ul>
+            <p class="cle">Le geste clé : lire avant de toucher au peigne.</p>
+          </div>
+        </article>
+        <article class="jour">
+          <div class="ph"><img src="img/geste.jpg" alt="Les mains de Merline pendant la pose"><span class="heure">Mardi 12 janvier</span></div>
+          <div class="txt">
+            <span class="num or">2</span>
+            <h3>Extensions brésiliennes</h3>
+            <p class="sable">Poses propres, durables et rapides.</p>
+            <ul><li>Préparer la base</li><li>Poser mèche après mèche</li><li>Finir proprement</li></ul>
+            <p class="cle">Tu poses, Merline corrige ta main.</p>
+          </div>
+        </article>
+        <article class="jour">
+          <div class="ph"><img src="img/resultat.jpg" alt="Le résultat, une chevelure lisse"><span class="heure">Mercredi 13 janvier</span></div>
+          <div class="txt">
+            <span class="num or">3</span>
+            <h3>Prothèse capillaire</h3>
+            <p class="sable">La suite du jour 2, toujours sur la pose.</p>
+            <ul><li>Adapter la prothèse à la cliente</li><li>Fixer pour que ça tienne</li><li>Rendre la pose invisible</li></ul>
+            <p class="cle">Le geste clé : une pose qu'on ne voit pas.</p>
+          </div>
+        </article>
+        <article class="jour">
+          <div class="ph"><img src="img/salon.jpg" alt="L'accueil du salon" style="object-position:center 40%"><span class="heure">Jeudi 14 janvier</span></div>
+          <div class="txt">
+            <span class="num or">4</span>
+            <h3>Gestion du salon de coiffure</h3>
+            <p class="sable">Prix, agenda, clientèle fidèle.</p>
+            <ul><li>Calculer le prix d'une prestation</li><li>Tenir un agenda plein</li><li>Faire revenir tes clientes</li></ul>
+            <p class="cle">Le geste clé : fixer un prix juste.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="wrap"><p class="sable" style="margin-top:18px;font-size:14px">Les titres viennent de la campagne de janvier. Le détail de chaque journée est à valider avec Merline.</p></div>
+  </section>
+
+  <!-- Conviction -->
+  <section class="band">
+    <div class="wrap">
+      <p class="manifeste">Une vidéo montre le geste. <span class="or ital">Merline corrige ta main.</span></p>
+    </div>
+  </section>
+
+  <!-- Ce que tu vas aimer -->
+  <section class="band brun" id="merline">
+    <div class="wrap aimer">
+      <div>
+        <span class="etq">CE QUE TU VAS AIMER</span>
+        <h2 style="margin-top:14px">Tu repars avec bien plus que <span class="or ital">4 jours.</span></h2>
+        <ol>
+          <li><button type="button" aria-expanded="true" aria-controls="d1" data-v="m">Merline à côté de toi</button><div class="det" id="d1">Plus de 20 ans de métier, et une page suivie par 50 000 personnes. Elle raconte son parcours, du petit commerce de produits au Cameroun jusqu'à son salon à Paris. Pendant 4 jours, elle te montre, tu refais, elle corrige.</div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="d2" data-v="s">Un vrai salon pour apprendre</button><div class="det" id="d2" hidden>Tu apprends dans un vrai salon, avec le matériel et la lumière du métier.</div></li>
+          <li><button type="button" aria-expanded="false" aria-controls="d3" data-v="a">Une attestation à ton nom</button><div class="det" id="d3" hidden>Remise à la fin des 4 jours. Écris ton prénom pour voir à quoi elle ressemble : ceci n'est qu'un exemple.
+            <div class="champ"><label for="prenom">Ton prénom</label><input id="prenom" type="text" autocomplete="given-name" maxlength="30" placeholder="Ton prénom"></div></div></li>
+        </ol>
+      </div>
+      <div class="visuel">
+        <img class="plein" data-v="m" src="img/merline-portrait.jpg" alt="Portrait de Merline Djounzo">
+        <img class="plein off" data-v="s" src="img/salon.jpg" alt="L'accueil du salon">
+        <div class="attestation off" data-v="a">
+          <div class="int">
+            <img src="img/monogramme.png" alt="">
+            <div class="t or">ATTESTATION</div>
+            <div class="s">DE FORMATION · MERLINE ACADÉMIE</div>
+            <div class="d">décernée à</div>
+            <div class="n or" id="att-nom">Ton prénom ici</div>
+            <div class="d">Formation intensive de coiffure afro</div>
+            <div class="masque"><span>N° ••••••</span><span>Date ••/••/••••</span><span>Signature</span><span>Cachet</span></div>
+            <div class="filigrane" aria-hidden="true">EXEMPLE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band brun badges-vitrine">
+    <div class="wrap">
+      <div class="centre">
+        <span class="etq">CE QUE TU SAIS FAIRE EN REPARTANT</span>
+        <h2 style="margin-top:16px">Un badge par journée, <span class="or ital">et ton attestation.</span></h2>
+      </div>
+      <ul class="rangee-badges">
+        <li><img src="img/badges/diagnostic.png" alt=""><b>Diagnostic</b></li>
+        <li><img src="img/badges/coiffure.png" alt=""><b>Démêlage</b></li>
+        <li><img src="img/badges/extensions.png" alt=""><b>Extensions</b></li>
+        <li><img src="img/badges/prothese.png" alt=""><b>Prothèse</b></li>
+        <li><img src="img/badges/salon.png" alt=""><b>Mon salon</b></li>
+        <li><img src="img/badges/diplome.png" alt=""><b>Attestation</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- La plateforme -->
+  <section class="band" id="plateforme">
+    <div class="wrap centre">
+      <span class="etq">ACCÈS À LA PLATEFORME · POINTS · BADGES · VIDÉOS BONUS</span>
+      <h2 style="margin-top:16px">Ta formation continue <span class="or ital">dans ta poche.</span></h2>
+      <p class="lead" style="margin-top:16px">Après les 4 jours, tu revois chaque geste sur l'application de l'académie, à installer sur ton téléphone. Chaque leçon finie te rapporte des points d'or, chaque jour réussi un badge, et des coffres cachent des vidéos bonus de Merline. Touche les badges pour essayer.</p>
+      <div class="plateforme">
+        <div class="colonne-badges g">
+          <button class="badge" type="button" data-n="Diagnostic" aria-pressed="true"><span class="med"><img src="img/badges/diagnostic.png" alt=""></span><span class="lb"><b>Diagnostic</b><span>Lire le cuir chevelu</span></span></button>
+          <button class="badge" type="button" data-n="Démêlage" aria-pressed="false"><span class="med"><img src="img/badges/coiffure.png" alt=""></span><span class="lb"><b>Démêlage</b><span>Sans casser</span></span></button>
+          <button class="badge" type="button" data-n="Extensions" aria-pressed="false"><span class="med"><img src="img/badges/extensions.png" alt=""></span><span class="lb"><b>Extensions</b><span>Poses durables</span></span></button>
+        </div>
+        <div class="tel" aria-label="Exemple d'écran de la plateforme">
+          <div class="ecran">
+            <div class="haut-app"><img src="img/monogramme.png" alt=""><span id="tel-cpt">1 badge sur 5</span></div>
+            <h4>Bonjour, voici <span class="or">ton parcours</span></h4>
+            <div class="barre-prog"><i></i></div>
+            <span class="petit">Module en cours</span>
+            <div class="module"><img src="img/merline-travail.jpg" alt=""><div><b>Démêler sans casser</b><span>Vidéo · revoir le geste</span></div></div>
+            <div class="module"><img src="img/geste.jpg" alt=""><div><b>Préparer la base</b><span>Extensions · étape 1</span></div></div>
+            <div class="module"><img src="img/resultat.jpg" alt=""><div><b>Rendre la pose invisible</b><span>Prothèse · étape 3</span></div></div>
+            <div class="cadeau"><b>Une vidéo bonus t'attend</b>Termine le module démêlage pour l'ouvrir. +10 points.</div>
+          </div>
+        </div>
+        <div class="colonne-badges">
+          <button class="badge" type="button" data-n="Prothèse" aria-pressed="false"><span class="med"><img src="img/badges/prothese.png" alt=""></span><span class="lb"><b>Prothèse</b><span>Pose invisible</span></span></button>
+          <button class="badge" type="button" data-n="Mon salon" aria-pressed="false"><span class="med"><img src="img/badges/salon.png" alt=""></span><span class="lb"><b>Mon salon</b><span>Prix et agenda</span></span></button>
+        </div>
+      </div>
+      <p class="msg-badge" id="badge-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- S'inscrire -->
+  <section class="band ivoire">
+    <div class="wrap">
+      <span class="etq">TON INSCRIPTION</span>
+      <h2 style="margin-top:14px">Simple, en <span class="bz ital">4 étapes.</span></h2>
+      <ol class="etapes">
+        <li><span class="n">01</span><b>Tu t'inscris</b><p>Tu choisis le pack complet de janvier sur cette page.</p></li>
+        <li><span class="n">02</span><b>Tu paies en ligne</b><p>Le paiement est sécurisé. Le paiement en plusieurs fois est <span class="confirmer">à confirmer</span>.</p></li>
+        <li><span class="n">03</span><b>Ton accès s'ouvre</b><p>Tu reçois ton accès à la plateforme et à tes premiers modules.</p></li>
+        <li><span class="n">04</span><b>Le 11 janvier</b><p>Tu retrouves Merline à Paris 10e pour 4 jours en salle.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- L'offre -->
+  <section class="band" id="inscription">
+    <div class="wrap">
+      <div class="offre">
+        <div class="g">
+          <span class="etq">LE PACK COMPLET</span>
+          <h2 style="margin-top:16px">Tout le programme en une seule inscription.</h2>
+          <ul>
+            <li>Les 4 jours en salle, du 11 au 14 janvier 2027</li>
+            <li>Diagnostic, démêlage, extensions brésiliennes, prothèse capillaire</li>
+            <li>La journée gestion du salon</li>
+            <li>L'accès à la plateforme, ses points, ses badges et ses vidéos bonus</li>
+            <li>Ton attestation de formation</li>
+          </ul>
+        </div>
+        <div class="d">
+          <span class="sable" style="font-size:14px">Prix de la formation</span>
+          <div class="prix or">À définir</div>
+          <p class="sable" style="font-size:14px">En une fois, avec l'accès à vie. Ou en plusieurs fois, chaque mois ou toutes les 2 semaines : chaque paiement ouvre la suite des vidéos.</p>
+          <div class="compte" aria-label="Temps restant avant la session">
+            <div><b data-j>14</b><span>jours</span></div>
+            <div><b data-h>00</b><span>heures</span></div>
+            <div><b data-m>00</b><span>minutes</span></div>
+          </div>
+          <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+          <a class="btn btn-ligne" href="#questions">Parler à l'école</a>
+          <p class="sable" style="font-size:14px">Places limitées. Nombre de places <span class="confirmer">à confirmer</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="band ivoire" id="questions">
+    <div class="wrap">
+      <div class="centre">
+        <span class="etq">QUESTIONS FRÉQUENTES</span>
+        <h2 style="margin-top:14px">Tu te demandes peut-être…</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>Faut-il déjà savoir coiffer&nbsp;?</summary><p>Le premier jour reprend les bases du diagnostic et du démêlage. Le niveau demandé pour s'inscrire est <span class="confirmer">à confirmer par l'école</span>.</p></details>
+        <details><summary>Où se passe la formation&nbsp;?</summary><p>À Paris 10e. L'adresse exacte est <span class="confirmer">à confirmer par l'école</span>.</p></details>
+        <details><summary>Est-ce que je reçois une attestation&nbsp;?</summary><p>Oui. Tu reçois une attestation de formation de Merline Académie à la fin des 4 jours.</p></details>
+        <details><summary>Quand ai-je accès à la plateforme&nbsp;?</summary><p>L'accès s'ouvre après ton paiement. La date d'ouverture de la plateforme est <span class="confirmer">à confirmer</span>.</p></details>
+        <details><summary>Puis-je payer en plusieurs fois&nbsp;?</summary><p>Oui. Tu choisis à l'inscription : en une fois, et tout s'ouvre avec l'accès à vie, ou en plusieurs fois, chaque mois ou toutes les 2 semaines. Chaque paiement ouvre la partie suivante des vidéos, et l'accès devient à vie quand tout est payé. Le nombre de paiements est <span class="confirmer">à confirmer par l'école</span>.</p></details>
+        <details><summary>Dois-je apporter mon matériel&nbsp;?</summary><p>La liste du matériel est <span class="confirmer">à confirmer par l'école</span>.</p></details>
+        <details><summary>Ma formation peut-elle être prise en charge&nbsp;?</summary><p>La page Financement présente les prises en charge possibles et les démarches. Tu peux aussi poser ta question directement à l'école.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="signature">
+    <div class="wrap"><p>Forme-toi aujourd'hui, <em class="or">réussis demain.</em></p></div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="haut-pied">
+      <p class="t">Reçois les dates des prochaines sessions avant tout le monde.</p>
+      <form class="lettre">
+        <label for="mail">Ton adresse e-mail</label>
+        <input id="mail" type="email" autocomplete="email" placeholder="ton@adresse.fr">
+        <button class="btn btn-ligne" type="submit">Recevoir les dates</button>
+        <span class="msg" aria-live="polite"></span>
+      </form>
+    </div>
+    <div class="cols">
+      <div><h4>L'ÉCOLE</h4><a href="index.html">Accueil</a><a href="#programme">Programme</a><a href="#merline">La formatrice</a></div>
+      <div><h4>CONTACT</h4><a href="#questions">Paris 10e</a><a href="#questions">WhatsApp</a><a href="#questions">Facebook</a></div>
+      <div><h4>AIDE</h4><a href="espace.html#connexion">Espace élève</a><a href="#questions">Questions fréquentes</a><a href="#questions">Parler à l'école</a></div>
+      <div><h4>INFOS</h4><a href="#questions">Mentions légales</a><a href="#questions">Conditions de vente</a></div>
+    </div>
+    <div class="fin">
+      <img src="img/nom.png" alt="Merline Académie">
+      <p class="note">Maquette du 28 décembre 2026. Photos tirées des vidéos de la campagne de janvier, à remplacer par les fichiers d'origine. Le prix et le détail du programme sont à valider.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="barre">
+  <div><b>Du 11 au 14 janvier</b><small>Paris 10e · J-<span data-j>14</span></small></div>
+  <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+</div>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

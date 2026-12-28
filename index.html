@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merline Académie, accueil</title>
+<meta name="claude:search" content="Maquette de la page d'accueil d'une école de coiffure afro, en noir et or, construite comme une couverture de magazine : le nom en lettres géantes, la formatrice détourée devant, des badges dorés qui flottent. On voit de vrais écrans de l'application, les trois étapes pour commencer et les badges à gagner. On choisit son niveau pour voir par où commencer, on découvre les formations, des chiffres en très grand et des emplacements d'avis. Style éditorial de marque de luxe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="tete">
+  <div class="g">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panneau">MENU <i aria-hidden="true"><b></b><b></b><b></b><b></b></i></button>
+    <a class="lien-tete cache-tel" href="formation.html">FORMATIONS</a>
+  </div>
+  <a href="index.html" aria-label="Merline Académie, accueil"><img class="logo-m" src="img/monogramme.png" alt="Merline Académie"></a>
+  <div class="d">
+    <a class="lien-tete cache-tel" href="contact.html">CONTACT</a>
+    <a class="btn btn-or" href="inscription.html">Inscris-toi</a>
+  </div>
+</header>
+<nav class="panneau" id="panneau" aria-label="Menu">
+  <a href="inscription.html">Inscription <span>3 VIDÉOS OFFERTES</span></a>
+  <a href="espace.html#connexion">Espace élève <span>CONNEXION</span></a>
+  <a href="formation.html">Formations <span>JANVIER 2027</span></a>
+  <a href="formation.html#merline">La formatrice <span>MERLINE</span></a>
+  <a href="#formations">Financement <span>PRISE EN CHARGE</span></a>
+  <a href="contact.html">Contact <span>PARIS 10E</span></a>
+</nav>
+
+<main>
+  <!-- Couverture façon magazine -->
+  <section class="couv" aria-labelledby="titre">
+    <div class="nom-geant or" aria-hidden="true">MERLINE</div>
+    <img class="fig" src="img/merline-detouree.webp" alt="Merline Djounzo, fer à lisser à la main">
+    <div class="flotte" aria-hidden="true"><img class="f1" src="img/badges/diagnostic.png" alt=""><img class="f2" src="img/badges/prothese.png" alt=""><img class="f3" src="img/badges/serie.png" alt=""></div>
+    <div class="marge">
+      <div class="laurier">
+        <svg viewBox="0 0 24 54" aria-hidden="true"><g fill="currentColor"><ellipse cx="14" cy="6" rx="3" ry="6" transform="rotate(25 14 6)"/><ellipse cx="9" cy="15" rx="3" ry="6" transform="rotate(10 9 15)"/><ellipse cx="7" cy="26" rx="3" ry="6"/><ellipse cx="8" cy="37" rx="3" ry="6" transform="rotate(-15 8 37)"/><ellipse cx="13" cy="47" rx="3" ry="6" transform="rotate(-40 13 47)"/></g></svg>
+        <div><b>20 ans et plus</b><small>de métier en coiffure</small></div>
+        <svg viewBox="0 0 24 54" aria-hidden="true" style="transform:scaleX(-1)"><g fill="currentColor"><ellipse cx="14" cy="6" rx="3" ry="6" transform="rotate(25 14 6)"/><ellipse cx="9" cy="15" rx="3" ry="6" transform="rotate(10 9 15)"/><ellipse cx="7" cy="26" rx="3" ry="6"/><ellipse cx="8" cy="37" rx="3" ry="6" transform="rotate(-15 8 37)"/><ellipse cx="13" cy="47" rx="3" ry="6" transform="rotate(-40 13 47)"/></g></svg>
+      </div>
+      <p class="sous-nom">Académie de coiffure afro</p>
+    </div>
+    <div class="bas">
+      <h1 id="titre">Forme-toi aujourd'hui, <span class="or">réussis demain.</span></h1>
+      <p>Des formations en ligne avec Merline Djounzo : diagnostic, démêlage, extensions brésiliennes, prothèse capillaire et gestion du salon. Crée ton compte, les 3 premières vidéos sont offertes.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-or" href="inscription.html">Inscris-toi</a><a class="btn btn-ligne" href="#application">Découvrir l'application</a></div>
+      <small>EN JANVIER, UNE SESSION UNIQUE DE 4 JOURS EN SALLE À PARIS 10E</small>
+    </div>
+  </section>
+
+  <!-- Ruban qui défile -->
+  <div class="ruban" aria-hidden="true">
+    <div class="piste-r"><span>Diagnostic</span><i>✦</i><span>Démêlage</span><i>✦</i><span>Extensions brésiliennes</span><i>✦</i><span>Prothèse capillaire</span><i>✦</i><span>Gestion du salon</span><i>✦</i><span>3 vidéos offertes</span><i>✦</i><span>Diagnostic</span><i>✦</i><span>Démêlage</span><i>✦</i><span>Extensions brésiliennes</span><i>✦</i><span>Prothèse capillaire</span><i>✦</i><span>Gestion du salon</span><i>✦</i><span>3 vidéos offertes</span><i>✦</i></div>
+  </div>
+
+  <!-- Phrase avec images -->
+  <section class="band">
+    <div class="wrap">
+      <p class="phrase">Merline Académie t'apprend <span class="pil"><img src="img/geste.jpg" alt="Les mains de Merline pendant une pose"></span> le geste juste, dans <span class="pil"><img src="img/salon.jpg" alt="L'accueil du salon"></span> un vrai salon, <span class="doux">pour des clientes</span> <span class="pil"><img src="img/resultat.jpg" alt="Une chevelure lisse après la pose"></span> <span class="doux">qui reviennent.</span></p>
+    </div>
+  </section>
+
+  <!-- L'application, avec de vrais écrans -->
+  <section class="band appli-vitrine" id="application">
+    <div class="wrap">
+      <div class="centre">
+        <span class="etq">L'APPLICATION MERLINE ACADÉMIE</span>
+        <h2 style="margin-top:16px">Ta formation avance <span class="or ital">comme un jeu.</span></h2>
+        <p class="lead" style="margin-top:16px">Une leçon courte, un geste, des points. Tu avances sur ton chemin, tu gagnes tes badges, et Merline t'accompagne jusqu'au bout. Sur ton téléphone, à ton rythme.</p>
+      </div>
+      <div class="telephones">
+        <figure class="tel-v t1"><div class="cadre"><img src="img/app-parcours.jpg" alt="Écran du chemin des leçons : des ronds dorés et la leçon en cours"></div><figcaption><b>Ton chemin</b>Un rond par leçon. Tu sais toujours quoi faire ensuite.</figcaption></figure>
+        <figure class="tel-v t2"><div class="cadre"><img src="img/app-lecon.jpg" alt="Écran du lecteur vidéo avec les chapitres et les notes"></div><figcaption><b>Le geste en vidéo</b>Chapitres, sous-titres, ralenti et tes notes au bon moment.</figcaption></figure>
+        <figure class="tel-v t3"><div class="cadre"><img src="img/app-badges.jpg" alt="Écran des points et des badges dorés"></div><figcaption><b>Tes badges</b>Des points à chaque leçon, un badge à chaque partie finie.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="band ivoire" id="etapes">
+    <div class="wrap">
+      <span class="etq">COMMENT ÇA MARCHE</span>
+      <h2 style="margin-top:16px">Trois étapes, <span class="bz ital">et tu coiffes.</span></h2>
+      <ol class="etapes-3">
+        <li><span class="n or">01</span><img src="img/badges/premier.png" alt=""><h3>Crée ton compte</h3><p>Gratuit, en 30 secondes. Les 3 premières vidéos de chaque formation sont offertes.</p></li>
+        <li><span class="n or">02</span><img src="img/badges/diagnostic.png" alt=""><h3>Choisis ta formation</h3><p>Paie en une fois avec l'accès à vie, ou en plusieurs fois : chaque paiement ouvre la suite.</p></li>
+        <li><span class="n or">03</span><img src="img/badges/diplome.png" alt=""><h3>Avance et gagne</h3><p>Une leçon à la fois, des badges à chaque partie, et ton attestation à la fin.</p></li>
+      </ol>
+      <a class="btn btn-or" href="inscription.html" style="margin-top:40px">Inscris-toi</a>
+    </div>
+  </section>
+
+  <!-- Configurateur -->
+  <section class="band brun" id="parcours">
+    <div class="wrap">
+      <div class="centre">
+        <h2>Le geste d'abord.<br><span class="or ital">La réussite ensuite.</span></h2>
+        <p class="lead" style="margin-top:16px">Dis-nous où tu en es. On te montre par où commencer.</p>
+      </div>
+      <div class="config">
+        <div class="vue">
+          <img data-v="merline-travail" src="img/merline-travail.jpg" alt="Merline en plein démêlage">
+          <img data-v="geste" class="off" src="img/geste.jpg" alt="Les mains de Merline pendant une pose">
+          <img data-v="salon" class="off" src="img/salon.jpg" alt="L'accueil du salon">
+          <span class="leg">JE DÉBUTE</span>
+        </div>
+        <div class="reglages">
+          <div class="groupe">
+            <h3>TON NIVEAU</h3>
+            <div class="puces">
+              <button class="puce" type="button" data-k="debut" aria-pressed="true"><b>Je débute</b><span>Les bases</span></button>
+              <button class="puce" type="button" data-k="deja" aria-pressed="false"><b>Je coiffe déjà</b><span>Les poses</span></button>
+              <button class="puce" type="button" data-k="salon" aria-pressed="false"><b>J'ai mon salon</b><span>La gestion</span></button>
+            </div>
+          </div>
+          <div class="reco" aria-live="polite">
+            <p id="reco-t">Commence par la partie 1 : diagnostic et démêlage.</p>
+            <small id="reco-p">Les bases avant les poses. La formation en ligne te mène ensuite jusqu'aux extensions et à la prothèse.</small>
+            <a class="btn btn-or" href="inscription.html" style="width:100%">Inscris-toi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formations -->
+  <section class="band ivoire" id="formations">
+    <div class="wrap">
+      <div class="titre-ligne">
+        <h2>Nos formations</h2>
+        <a class="btn btn-ligne" href="formation.html">Voir le programme</a>
+      </div>
+      <div class="cartes">
+        <a class="carte" href="formation.html">
+          <div class="ph"><img src="img/merline-travail.jpg" alt="Merline en plein démêlage, gants noirs"><span class="badge-c">Session unique</span></div>
+          <div class="ligne1"><h3>Formation intensive</h3><span class="type">4 jours en salle · 11 au 14 janvier</span></div>
+          <p class="prix">Prix <span class="confirmer">à définir</span></p>
+        </a>
+        <a class="carte" href="inscription.html">
+          <div class="ph"><img src="img/resultat.jpg" alt="Gros plan sur une chevelure lisse et brillante"><span class="badge-c">3 vidéos offertes</span></div>
+          <div class="ligne1"><h3>Les formations en ligne</h3><span class="type">Sur ton téléphone</span></div>
+          <p class="prix">Un badge à chaque partie, à ton rythme</p>
+        </a>
+        <a class="carte" href="contact.html">
+          <div class="ph"><img src="img/salon.jpg" alt="L'accueil du salon, bois chaud"><span class="badge-c">Prise en charge</span></div>
+          <div class="ligne1"><h3>Financement</h3><span class="type">Démarches</span></div>
+          <p class="prix">Les prises en charge possibles, pas à pas</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Les badges -->
+  <section class="band brun badges-vitrine">
+    <div class="wrap">
+      <div class="centre">
+        <span class="etq">DES BADGES À GAGNER</span>
+        <h2 style="margin-top:16px">Chaque geste maîtrisé <span class="or ital">se voit.</span></h2>
+      </div>
+      <ul class="rangee-badges">
+        <li><img src="img/badges/diagnostic.png" alt=""><b>Diagnostic</b></li>
+        <li><img src="img/badges/extensions.png" alt=""><b>Extensions</b></li>
+        <li><img src="img/badges/prothese.png" alt=""><b>Prothèse</b></li>
+        <li><img src="img/badges/salon.png" alt=""><b>Mon salon</b></li>
+        <li><img src="img/badges/serie.png" alt=""><b>Jours d'affilée</b></li>
+        <li><img src="img/badges/diplome.png" alt=""><b>Formation finie</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Conviction -->
+  <section class="band">
+    <div class="wrap">
+      <p class="manifeste">Une vidéo montre le geste. <span class="or ital">Merline corrige ta main.</span></p>
+    </div>
+  </section>
+
+  <!-- Avis -->
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="duo">
+        <div class="ph">
+          <img src="img/geste.jpg" alt="Les mains de Merline pendant la pose">
+          <span class="haut">Regarde le geste.</span>
+          <span class="pied-ph">TECHNIQUE · POSE D'EXTENSIONS</span>
+        </div>
+        <div class="citation">
+          <span class="etq">AVIS D'ÉLÈVE</span>
+          <p class="q">Ici, la phrase d'une ancienne élève, avec <em>ses propres mots.</em></p>
+          <div class="vide">Emplacement pour un vrai avis : prénom, ville et accord écrit de l'élève.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chiffres -->
+  <section class="band brun">
+    <div class="wrap">
+      <h2>Merline Académie <span class="or ital">en chiffres</span></h2>
+      <div class="chiffres">
+        <div><b class="or">20+</b><h3>Ans de métier</h3><p>Plus de 20 ans d'expérience en coiffure afro.</p></div>
+        <div><b class="or">3</b><h3>Vidéos offertes</h3><p>En créant ton compte gratuit, sans carte bancaire.</p></div>
+        <div><b class="or">5</b><h3>Gestes au programme</h3><p>Diagnostic, démêlage, extensions, prothèse, gestion du salon.</p></div>
+        <div><b class="or">50K</b><h3>Abonnés</h3><p>Sur la page Facebook de Merline Djounzo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signature" id="contact">
+    <div class="wrap"><p>Forme-toi aujourd'hui, <em class="or">réussis demain.</em></p>
+      <div class="sig-cta"><a class="btn btn-or" href="inscription.html">Inscris-toi</a><span class="sable">3 vidéos offertes, sans carte bancaire.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="haut-pied">
+      <p class="t">Reçois les dates des prochaines sessions avant tout le monde.</p>
+      <form class="lettre">
+        <label for="mail">Ton adresse e-mail</label>
+        <input id="mail" type="email" autocomplete="email" placeholder="ton@adresse.fr">
+        <button class="btn btn-ligne" type="submit">Recevoir les dates</button>
+        <span class="msg" aria-live="polite"></span>
+      </form>
+    </div>
+    <div class="cols">
+      <div><h4>L'ÉCOLE</h4><a href="formation.html">Formations</a><a href="formation.html#merline">La formatrice</a><a href="#formations">Financement</a></div>
+      <div><h4>CONTACT</h4><a href="contact.html">Paris 10e</a><a href="contact.html">WhatsApp</a><a href="contact.html">Facebook</a></div>
+      <div><h4>AIDE</h4><a href="espace.html#connexion">Espace élève</a><a href="formation.html#questions">Questions fréquentes</a><a href="contact.html">Parler à l'école</a></div>
+      <div><h4>INFOS</h4><a href="contact.html">Mentions légales</a><a href="contact.html">Conditions de vente</a></div>
+    </div>
+    <div class="fin">
+      <img src="img/nom.png" alt="Merline Académie">
+      <p class="note">Maquette du 28 décembre 2026. Photos tirées des vidéos de la campagne de janvier, à remplacer par les fichiers d'origine.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
