@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merline Académie, administration</title>
+<meta name="claude:search" content="Maquette de l'espace d'administration d'une école de coiffure afro en ligne, en noir et or. On y suit les chiffres de l'école, on construit chaque formation partie par partie en déplaçant les leçons, coffres bonus et quiz dans l'ordre que verront les élèves, on gère les élèves, leur progression et leurs échéances, on répond aux questions, on modère la communauté, on règle les badges, les points, les packs, la session en salle, les pages du site, les annonces, l'équipe et les réglages. Tableau de bord type back-office.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D46A"/><stop offset=".55" stop-color="#E8B12A"/><stop offset="1" stop-color="#C9921A"/></linearGradient></defs>
+  <symbol id="i-maison" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-chemin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></symbol>
+  <symbol id="i-medaille" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-perso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-cadeau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6-.5 6-1.5S14 5 12 9"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-groupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="i-carte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-envoi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+  <symbol id="i-telecharger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-ecran" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></symbol>
+  <symbol id="i-peigne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v18M10 3v8M14 3v8M18 3v8M6 11h12"/></symbol>
+  <symbol id="i-meche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3c0 6 4 6 4 12s-3 6-3 6M12 3c0 6 4 6 4 12s-3 6-3 6"/></symbol>
+  <symbol id="i-prothese" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0v3H4z"/><path d="M8 17v3M16 17v3"/></symbol>
+  <symbol id="i-salon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10 12 4l9 6v10H3z"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-flamme" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5C7 9.5 9 8 9 5c1.5 1 2 2.5 2 4 1-1.5 1-4.5 1-7z"/></symbol>
+  <symbol id="i-sortie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M16 8l4 4-4 4M20 12H9"/></symbol>
+  <symbol id="i-livre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+  <symbol id="i-coffre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v9H4z"/><path d="M4 12h16M10 11h4v4h-4z"/></symbol>
+  <symbol id="i-trophee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"/></symbol>
+  <symbol id="i-recul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 3v4h4"/></symbol>
+  <symbol id="i-avance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></symbol>
+  <symbol id="i-haut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-tableau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></symbol>
+  <symbol id="i-coeur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></symbol>
+  <symbol id="i-enveloppe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-bouclier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-reglage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-poignee" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-crayon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+  <symbol id="i-corbeille" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-oeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></symbol>
+</svg>
+
+<button class="plan-btn" type="button" aria-controls="plan" aria-expanded="false">Écrans de l'administration</button>
+<div class="plan" id="plan">
+  <div class="tiroir" role="dialog" aria-label="Plan des écrans de l'administration">
+    <button class="fermer" type="button">Fermer</button>
+    <h2>L'espace d'administration</h2>
+    <p style="color:#5b5244;font-size:15px">Réservé à Merline et à son équipe. Les noms d'élèves, les chiffres et les messages sont des exemples.</p>
+    <span class="groupe-p">ENTRER</span>
+    <ol>
+      <li><a href="#connexion"><span>Connexion administratrice<small>E-mail, mot de passe et code de sécurité</small></span></a></li>
+      <li><a href="#tableau"><span>Vue d'ensemble<small>Chiffres, choses à faire, activité</small></span></a></li>
+    </ol>
+    <span class="groupe-p">LES FORMATIONS</span>
+    <ol>
+      <li><a href="#formations"><span>Toutes les formations<small>En ligne et en salle, publiées ou brouillons</small></span></a></li>
+      <li><a href="#programme"><span>Construire une formation<small>Parties, leçons, coffres, quiz, dans l'ordre de l'élève</small></span></a></li>
+      <li><a href="#lecon-edit"><span>Modifier une leçon<small>Vidéo, chapitres, sous-titres, fichiers</small></span></a></li>
+      <li><a href="#quiz-edit"><span>Modifier un quiz<small>Questions, bonne réponse, seuil</small></span></a></li>
+      <li><a href="#badges"><span>Badges, points et récompenses<small>Barème, paliers, coffres bonus</small></span></a></li>
+    </ol>
+    <span class="groupe-p">LES ÉLÈVES</span>
+    <ol>
+      <li><a href="#eleves"><span>Toutes les élèves<small>Recherche, filtres, progression</small></span></a></li>
+      <li><a href="#eleve"><span>Fiche d'une élève<small>Parcours, échéances, actions</small></span></a></li>
+      <li><a href="#questions"><span>Questions et messages<small>Répondre au nom de Merline</small></span></a></li>
+      <li><a href="#communaute"><span>Communauté<small>Valider ou refuser les publications</small></span></a></li>
+    </ol>
+    <span class="groupe-p">LES VENTES</span>
+    <ol>
+      <li><a href="#paiements"><span>Paiements et échéances<small>Retards, relances, règles</small></span></a></li>
+      <li><a href="#packs"><span>Packs et codes promo<small>Contenu et prix des packs</small></span></a></li>
+      <li><a href="#sessions"><span>Formation en salle<small>Session de janvier, places, inscrites</small></span></a></li>
+    </ol>
+    <span class="groupe-p">LE SITE ET LES MESSAGES</span>
+    <ol>
+      <li><a href="#pages"><span>Pages du site<small>Textes, chiffres, avis, questions fréquentes</small></span></a></li>
+      <li><a href="#contacts"><span>Formulaire de contact<small>Demandes et liste « Recevoir les dates »</small></span></a></li>
+      <li><a href="#annonces"><span>Annonces et e-mails<small>Notifications et e-mails automatiques</small></span></a></li>
+    </ol>
+    <span class="groupe-p">L'ÉCOLE</span>
+    <ol>
+      <li><a href="#equipe"><span>Équipe et accès<small>Rôles et journal d'activité</small></span></a></li>
+      <li><a href="#reglages"><span>Réglages<small>Identité, application, sécurité, données</small></span></a></li>
+    </ol>
+    <p style="margin-top:10px"><a class="autre" href="espace.html#accueil">Voir l'espace élève</a> · <a class="autre" href="index.html">Voir le site</a></p>
+  </div>
+</div>
+
+<!-- ===== Connexion ===== -->
+<div class="hors">
+  <section class="ecran" id="connexion" aria-label="Connexion administratrice">
+    <div class="seul">
+      <div class="scene" aria-hidden="true">
+        <div class="nom or">MERLINE</div>
+        <img src="img/merline-detouree.webp" alt="">
+        <p class="leg">L'école, <span class="or">côté coulisses.</span></p>
+      </div>
+      <form id="f-connexion">
+        <img src="img/monogramme.png" alt="Merline Académie" style="height:56px;width:auto;align-self:flex-start">
+        <span class="etq">ADMINISTRATION</span>
+        <h1>Bonjour Merline.</h1>
+        <p class="sable">Cet espace sert à gérer l'école : formations, élèves, paiements et site. Il est réservé à l'équipe.</p>
+        <div class="champ"><label for="a-mail">Adresse e-mail</label><input id="a-mail" type="email" autocomplete="username" placeholder="ton@adresse.fr"></div>
+        <div class="champ"><label for="a-mdp">Mot de passe</label><input id="a-mdp" type="password" autocomplete="current-password" placeholder="Ton mot de passe"></div>
+        <div class="champ"><label for="a-code">Code de sécurité</label><input id="a-code" inputmode="numeric" autocomplete="one-time-code" placeholder="Les 6 chiffres reçus par e-mail"><small>Double vérification obligatoire pour l'équipe.</small></div>
+        <button class="btn btn-creme btn-plein" type="submit">Entrer dans l'administration</button>
+        <a class="lien" href="espace.html#connexion" style="align-self:center">Je suis une élève</a>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ===== L'administration ===== -->
+<div class="appli">
+  <div class="haut-mobile">
+    <button class="rond" type="button" id="b-menu" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <img src="img/monogramme.png" alt="Merline Académie">
+    <a class="rond" href="#questions" aria-label="Questions en attente"><svg class="ic"><use href="#i-cloche"/></svg><span class="pastille"></span></a>
+  </div>
+  <div class="voile-m" id="voile-m"></div>
+
+  <nav class="cote" aria-label="Menu de l'administration">
+    <a class="logo" href="#tableau"><img class="m" src="img/monogramme.png" alt=""><img class="n" src="img/nom.png" alt="Merline Académie"></a>
+    <span class="role">ADMINISTRATION</span>
+    <a class="nav" href="#tableau" data-onglet="tableau"><svg class="ic"><use href="#i-tableau"/></svg>Vue d'ensemble</a>
+    <span class="grp">FORMATIONS</span>
+    <a class="nav" href="#formations" data-onglet="formations"><svg class="ic"><use href="#i-livre"/></svg>Formations</a>
+    <a class="nav" href="#badges" data-onglet="badges"><svg class="ic"><use href="#i-medaille"/></svg>Badges et points</a>
+    <span class="grp">ÉLÈVES</span>
+    <a class="nav" href="#eleves" data-onglet="eleves"><svg class="ic"><use href="#i-groupe"/></svg>Élèves</a>
+    <a class="nav" href="#questions" data-onglet="questions"><svg class="ic"><use href="#i-bulle"/></svg>Questions<span class="nb" id="nb-q">4</span></a>
+    <a class="nav" href="#communaute" data-onglet="communaute"><svg class="ic"><use href="#i-coeur"/></svg>Communauté<span class="nb" id="nb-c">3</span></a>
+    <span class="grp">VENTES</span>
+    <a class="nav" href="#paiements" data-onglet="paiements"><svg class="ic"><use href="#i-carte"/></svg>Paiements</a>
+    <a class="nav" href="#packs" data-onglet="packs"><svg class="ic"><use href="#i-coffre"/></svg>Packs et promos</a>
+    <a class="nav" href="#sessions" data-onglet="sessions"><svg class="ic"><use href="#i-agenda"/></svg>Formation en salle</a>
+    <span class="grp">SITE</span>
+    <a class="nav" href="#pages" data-onglet="pages"><svg class="ic"><use href="#i-page"/></svg>Pages du site</a>
+    <a class="nav" href="#contacts" data-onglet="contacts"><svg class="ic"><use href="#i-enveloppe"/></svg>Contact<span class="nb">2</span></a>
+    <a class="nav" href="#annonces" data-onglet="annonces"><svg class="ic"><use href="#i-cloche"/></svg>Annonces et e-mails</a>
+    <span class="grp">ÉCOLE</span>
+    <a class="nav" href="#equipe" data-onglet="equipe"><svg class="ic"><use href="#i-bouclier"/></svg>Équipe et accès</a>
+    <a class="nav" href="#reglages" data-onglet="reglages"><svg class="ic"><use href="#i-reglage"/></svg>Réglages</a>
+    <div class="bas">
+      <div class="moi"><img src="img/merline-visage.jpg" alt=""><div><b>Merline Djounzo</b><small>Administratrice</small></div></div>
+      <a class="nav" href="#connexion"><svg class="ic"><use href="#i-sortie"/></svg>Se déconnecter</a>
+    </div>
+  </nav>
+
+  <main class="contenu">
+
+    <!-- Vue d'ensemble -->
+    <section class="ecran" id="tableau" aria-labelledby="t-tab">
+      <div class="barre-haut">
+        <span class="etq">MARDI 29 DÉCEMBRE</span>
+        <div class="actions">
+          <label class="cherche" for="cherche-g"><svg><use href="#i-loupe"/></svg><input id="cherche-g" type="search" placeholder="Chercher une élève, une leçon…"></label>
+          <a class="btn btn-or" href="#programme"><svg><use href="#i-plus"/></svg>Ajouter une leçon</a>
+        </div>
+      </div>
+      <h1 class="titre-ecran" id="t-tab">Bonjour Merline, <span class="or ital">4 questions t'attendent.</span></h1>
+      <p class="chapeau">Voici l'école sur les 30 derniers jours. <span class="ex">chiffres d'exemple</span></p>
+
+      <div class="kpis" style="margin-top:22px">
+        <a class="kpi vedette" href="#eleves"><small>ÉLÈVES PAYANTES</small><b>64</b><span>+11 ce mois</span></a>
+        <a class="kpi" href="#eleves"><small>COMPTES GRATUITS</small><b class="or">312</b><span class="haut">+58 ce mois</span></a>
+        <a class="kpi" href="#eleves"><small>ACTIVES CETTE SEMAINE</small><b class="or">142</b><span>Au moins une leçon vue</span></a>
+        <a class="kpi" href="#paiements"><small>ENCAISSÉ CE MOIS</small><b class="or" style="font-size:clamp(20px,2.4vw,28px)">À brancher</b><span class="sable" style="font-weight:600;font-size:13px">S'affiche quand le prestataire de paiement est branché</span></a>
+      </div>
+
+      <div class="grille g-large" style="margin-top:16px">
+        <div class="bloc">
+          <div class="bloc-tete"><h2>À faire aujourd'hui</h2></div>
+          <div class="afaire">
+            <a href="#questions"><span class="pic"><svg><use href="#i-bulle"/></svg></span><span><b>Questions d'élèves sans réponse</b><small>La plus ancienne date d'hier, sur « Démêler sans casser »</small></span><span class="n">4</span></a>
+            <a href="#communaute"><span class="pic"><svg><use href="#i-coeur"/></svg></span><span><b>Publications à valider</b><small>Vérifier l'accord écrit des clientes en photo</small></span><span class="n">3</span></a>
+            <a href="#paiements"><span class="pic"><svg><use href="#i-carte"/></svg></span><span><b>Échéances en retard</b><small>La partie suivante reste fermée pour ces élèves</small></span><span class="n">3</span></a>
+            <a href="#lecon-edit"><span class="pic"><svg><use href="#i-video"/></svg></span><span><b>Leçons sans vidéo</b><small>Dans « Locks : création et entretien »</small></span><span class="n">2</span></a>
+            <a href="#contacts"><span class="pic"><svg><use href="#i-enveloppe"/></svg></span><span><b>Demandes par le formulaire</b><small>Dont une sur le financement</small></span><span class="n">2</span></a>
+          </div>
+        </div>
+        <div class="bloc">
+          <div class="bloc-tete"><h2>Du compte gratuit à l'achat</h2></div>
+          <div class="entonnoir">
+            <div class="l"><div><span>Comptes créés</span><b>312</b></div><div class="piste-b"><i style="width:100%"></i></div></div>
+            <div class="l"><div><span>Ont vu les 3 vidéos offertes</span><b>188</b></div><div class="piste-b"><i style="width:60%"></i></div></div>
+            <div class="l"><div><span>Ont ouvert la page d'achat</span><b>97</b></div><div class="piste-b"><i style="width:31%"></i></div></div>
+            <div class="l"><div><span>Ont acheté une formation</span><b>41</b></div><div class="piste-b"><i style="width:13%"></i></div></div>
+          </div>
+          <p class="sable petit" style="margin-top:14px">13 % des comptes gratuits achètent. La 3e vidéo offerte est celle qui donne le plus envie d'acheter.</p>
+        </div>
+      </div>
+
+      <div class="grille g2" style="margin-top:16px">
+        <div class="bloc">
+          <div class="bloc-tete"><h2>Inscriptions par semaine</h2></div>
+          <div class="barres" id="barres"></div>
+          <div class="legende"><span>Comptes gratuits</span><span class="g">Achats</span></div>
+        </div>
+        <div class="bloc">
+          <div class="bloc-tete"><h2>Où en sont les élèves</h2><span class="sable petit">Les bases de la coiffure afro</span></div>
+          <div class="entonnoir" id="avancement"></div>
+          <p class="sable petit" style="margin-top:14px">La partie 2 perd le plus d'élèves : la leçon « Poser mèche après mèche » est souvent arrêtée avant la fin.</p>
+        </div>
+      </div>
+
+      <div class="titre-section"><h2>Ce qui vient de se passer</h2><a class="lien" href="#equipe">Tout le journal</a></div>
+      <div class="bloc">
+        <ul class="net fil">
+          <li><span class="ini">F</span><span><b>Fatou K.</b> a gagné le badge Extensions</span><small>il y a 12 min</small></li>
+          <li><span class="ini">I</span><span><b>Inès M.</b> a créé un compte gratuit et vu sa 1re vidéo offerte</span><small>il y a 40 min</small></li>
+          <li><span class="ini">A</span><span><b>Awa D.</b> a posé une question sur « Démêler sans casser »</span><small>il y a 1 h</small></li>
+          <li><span class="ini">M</span><span><b>Mariam S.</b> a réservé une place pour la session du 11 janvier</span><small>il y a 3 h</small></li>
+          <li><span class="ini">G</span><span><b>Grâce L.</b> a payé son échéance 2 sur 3 : la partie 3 s'est ouverte</span><small>hier</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Formations -->
+    <section class="ecran" id="formations" aria-labelledby="t-form">
+      <div class="tete-ecran">
+        <div><span class="etq">FORMATIONS</span><h1 class="titre-ecran" id="t-form" style="margin-top:8px">Les formations de l'école</h1><p class="chapeau">Une formation en ligne se construit en parties. Chaque partie suit le même ordre que le chemin de l'élève : des leçons, un coffre bonus, un quiz, puis le badge.</p></div>
+        <div class="actions"><button class="btn btn-or" type="button" data-ouvre="fen-form"><svg><use href="#i-plus"/></svg>Nouvelle formation</button></div>
+      </div>
+      <div class="filtres" role="group" aria-label="Filtrer les formations" id="filtres-f">
+        <button type="button" aria-pressed="true" data-f="tout">Toutes</button>
+        <button type="button" aria-pressed="false" data-f="pub">Publiées</button>
+        <button type="button" aria-pressed="false" data-f="br">Brouillons</button>
+        <button type="button" aria-pressed="false" data-f="salle">En salle</button>
+      </div>
+      <div class="forms" id="forms" style="margin-top:18px"></div>
+      <p class="sable petit" style="margin-top:14px">Titres et nombres d'élèves d'exemple, repris de la maquette de l'espace élève.</p>
+    </section>
+
+    <!-- Constructeur d'une formation -->
+    <section class="ecran" id="programme" aria-labelledby="t-prog">
+      <div class="barre-haut"><a class="retour" href="#formations"><svg><use href="#i-retour"/></svg>Les formations</a><div class="actions"><a class="btn btn-ligne" href="espace.html#parcours"><svg><use href="#i-oeil"/></svg>Voir comme une élève</a></div></div>
+      <div class="tete-ecran">
+        <div><span class="etq">FORMATION EN LIGNE · PUBLIÉE</span><h1 class="titre-ecran" id="t-prog" style="margin-top:8px">Les bases de la coiffure afro</h1></div>
+      </div>
+      <div class="sauve" id="sauve"><span class="pt"></span><span id="sauve-t">Tout est publié. Les élèves voient cette version.</span><div class="esp"><button class="btn btn-ligne" type="button" id="b-annuler" hidden>Annuler mes changements</button><button class="btn btn-or" type="button" id="b-publier" disabled>Publier les changements</button></div></div>
+
+      <div class="onglets" role="tablist" aria-label="Réglages de la formation" data-onglets="prog">
+        <button role="tab" aria-selected="true" aria-controls="pp-prog" id="op-prog">Programme</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-vente" id="op-vente">Page de vente</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-prix" id="op-prix">Prix et paiement</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-gratuit" id="op-gratuit">Accès gratuit</button>
+        <button role="tab" aria-selected="false" aria-controls="pp-att" id="op-att">Attestation</button>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pp-prog" aria-labelledby="op-prog">
+        <div class="resume-f" id="resume-f"></div>
+        <div class="constr">
+          <div>
+            <div id="parties"></div>
+            <button class="ajout-partie" type="button" id="b-partie"><svg><use href="#i-plus"/></svg>Ajouter une partie</button>
+            <p class="sable petit" style="margin-top:12px">Glisse une ligne par la poignée, ou utilise les flèches, pour changer l'ordre. Le badge reste toujours en fin de partie : l'élève le gagne en réussissant le quiz.</p>
+          </div>
+          <aside class="apercu" aria-label="Aperçu du chemin">
+            <span class="etq">CE QUE VOIT L'ÉLÈVE</span>
+            <div class="tel" id="mini-chemin"></div>
+            <p class="sable petit">Les ronds dorés sont les vidéos offertes au compte gratuit. Le reste s'ouvre à l'achat, partie par partie si l'élève paie en plusieurs fois.</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pp-vente" aria-labelledby="op-vente" hidden>
+        <div class="grille g2" style="align-items:start">
+          <div class="bloc grille">
+            <div class="champ"><label for="v-titre">Titre de la formation</label><input id="v-titre" value="Les bases de la coiffure afro"></div>
+            <div class="champ"><label for="v-accroche">Phrase d'accroche</label><input id="v-accroche" value="Le geste juste, du diagnostic à la gestion du salon."></div>
+            <div class="champ"><label for="v-desc">Description</label><textarea id="v-desc">Quatre parties pour apprendre à lire un cuir chevelu, démêler sans casser, poser des extensions brésiliennes et une prothèse capillaire, puis tenir ton salon.</textarea></div>
+            <div class="champs-2">
+              <div class="champ"><label for="v-niveau">Niveau</label><select id="v-niveau"><option>Je débute</option><option>Je coiffe déjà</option><option>J'ai mon salon</option></select></div>
+              <div class="champ"><label for="v-ordre">Place dans le catalogue</label><select id="v-ordre"><option>1re</option><option>2e</option><option>3e</option></select></div>
+            </div>
+          </div>
+          <div class="grille">
+            <div class="bloc grille">
+              <span class="etq">IMAGE DE COUVERTURE</span>
+              <div class="vid" style="aspect-ratio:16/9"><img src="img/merline-travail.jpg" alt="Couverture actuelle : Merline en plein démêlage" style="opacity:1"></div>
+              <label class="depot"><input type="file" id="v-image" accept="image/*"><svg><use href="#i-upload"/></svg><b>Changer l'image</b><small class="sable">JPEG ou WebP, 1600 px de large</small></label>
+            </div>
+            <div class="bloc grille">
+              <span class="etq">VIDÉO DE PRÉSENTATION</span>
+              <div class="fichier"><span class="pic"><svg><use href="#i-video"/></svg></span><div><b>presentation-les-bases.mp4</b><small>1 min 40 · sur la page de vente</small></div><button class="mini" type="button" aria-label="Remplacer la vidéo"><svg><use href="#i-crayon"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pp-prix" aria-labelledby="op-prix" hidden>
+        <div class="grille g2" style="align-items:start">
+          <div class="bloc grille">
+            <span class="etq">EN UNE FOIS</span>
+            <div class="champ"><label for="p-une">Prix</label><input id="p-une" inputmode="decimal" placeholder="Prix à définir avec Merline"><small>Tout s'ouvre tout de suite, accès à vie.</small></div>
+            <span class="etq" style="margin-top:6px">EN PLUSIEURS FOIS</span>
+            <label class="case"><input type="checkbox" id="p-plus" checked> Proposer le paiement en plusieurs fois</label>
+            <div class="champs-2">
+              <div class="champ"><label for="p-nb">Nombre d'échéances</label><select id="p-nb"><option>2</option><option selected>3</option><option>4</option></select></div>
+              <div class="champ"><label for="p-ech">Montant d'une échéance</label><input id="p-ech" inputmode="decimal" placeholder="À définir"></div>
+            </div>
+            <span class="lab" style="font-size:14px;font-weight:600">Rythmes proposés</span>
+            <label class="case"><input type="checkbox" id="p-mois" checked> Chaque mois</label>
+            <label class="case"><input type="checkbox" id="p-2sem" checked> Toutes les 2 semaines</label>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">CE QUE CHAQUE ÉCHÉANCE OUVRE</span>
+            <p class="sable" style="font-size:14px">Réglé aussi dans l'onglet Programme, partie par partie.</p>
+            <ol class="ech" id="ech-ouvre"></ol>
+            <span class="etq" style="margin-top:6px">PACKS QUI CONTIENNENT CETTE FORMATION</span>
+            <p style="font-size:15px">Essentiel, Pro et Intégral. <a class="lien" href="#packs">Modifier les packs</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pp-gratuit" aria-labelledby="op-gratuit" hidden>
+        <div class="bloc grille" style="max-width:640px">
+          <div class="champ"><label for="g-nb">Vidéos offertes au compte gratuit</label><select id="g-nb"><option value="0">Aucune</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select><small>Les premières leçons du chemin, dans l'ordre. Elles passent en doré dans l'aperçu.</small></div>
+          <label class="case"><input type="checkbox" id="g-pop" checked> Montrer la fenêtre « Débloque toute la formation » après la dernière vidéo offerte</label>
+          <label class="case"><input type="checkbox" id="g-flou" checked> Montrer les leçons suivantes floutées avec un cadenas</label>
+        </div>
+      </div>
+
+      <div class="panneau" role="tabpanel" id="pp-att" aria-labelledby="op-att" hidden>
+        <div class="grille g2" style="align-items:start">
+          <div class="bloc grille">
+            <span class="etq">POUR OBTENIR L'ATTESTATION</span>
+            <label class="case"><input type="checkbox" id="at-lecons" checked> Toutes les leçons terminées</label>
+            <label class="case"><input type="checkbox" id="at-quiz" checked> Tous les quiz réussis</label>
+            <label class="case"><input type="checkbox" id="at-paye" checked> Toutes les échéances réglées</label>
+            <div class="champ"><label for="at-titre">Intitulé sur l'attestation</label><input id="at-titre" value="Attestation de formation · Merline Académie"></div>
+            <div class="champ"><label for="at-sign">Signature</label><label class="depot"><input type="file" id="at-sign" accept="image/*"><svg><use href="#i-upload"/></svg><b>Ajouter la signature de Merline</b><small class="sable">Image PNG sur fond transparent</small></label></div>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">DÉJÀ DÉLIVRÉES</span>
+            <p style="font:700 40px var(--cap)" class="or">9</p>
+            <p class="sable" style="font-size:14px">Chaque attestation porte un numéro unique. L'école peut la renvoyer ou l'annuler depuis la fiche de l'élève.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modifier une leçon -->
+    <section class="ecran" id="lecon-edit" aria-labelledby="t-lec">
+      <div class="barre-haut"><a class="retour" href="#programme"><svg><use href="#i-retour"/></svg>Programme de la formation</a><div class="actions"><button class="btn btn-ligne" type="button" data-toast="Brouillon enregistré.">Enregistrer en brouillon</button><button class="btn btn-or" type="button" data-toast="Leçon publiée. Elle apparaît sur le chemin des élèves.">Publier la leçon</button></div></div>
+      <span class="etq" id="lec-fil">PARTIE 1 · LEÇON 3 SUR 5</span>
+      <h1 class="titre-ecran" id="t-lec" style="margin-top:8px">Démêler sans casser</h1>
+      <div class="grille g-large" style="margin-top:22px;align-items:start">
+        <div class="grille">
+          <div class="bloc grille">
+            <span class="etq">LA VIDÉO</span>
+            <div class="vid"><img src="img/merline-travail.jpg" alt="Aperçu de la vidéo : Merline démêle une chevelure"><span class="play"><svg><use href="#i-play"/></svg></span><span class="st">Je pars toujours des pointes, mèche par mèche.</span></div>
+            <label class="depot"><input type="file" id="l-video" accept="video/*"><svg><use href="#i-upload"/></svg><b id="l-video-t">Remplacer la vidéo</b><small class="sable">MP4 vertical ou horizontal. La durée se remplit toute seule.</small></label>
+          </div>
+          <div class="bloc grille">
+            <div class="bloc-tete" style="margin:0"><span class="etq">CHAPITRES</span><button class="lien" type="button" id="b-chap">Ajouter un chapitre</button></div>
+            <div class="chap-l" id="chap-l"></div>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">TEXTE SOUS LA VIDÉO</span>
+            <div class="champ"><label for="l-desc">Ce que l'élève apprend</label><textarea id="l-desc">Démêler une chevelure épaisse sans casser la fibre : le sens du démêlage, le bon outil et le temps qu'il faut.</textarea></div>
+          </div>
+        </div>
+        <div class="grille">
+          <div class="bloc grille">
+            <div class="champ"><label for="l-titre">Titre</label><input id="l-titre" value="Démêler sans casser"></div>
+            <div class="champs-2">
+              <div class="champ"><label for="l-partie">Partie</label><select id="l-partie"></select></div>
+              <div class="champ"><label for="l-pts">Points gagnés</label><input id="l-pts" inputmode="numeric" value="10"></div>
+            </div>
+            <label class="case"><input type="checkbox" id="l-offerte" checked> Vidéo offerte au compte gratuit</label>
+            <label class="case"><input type="checkbox" id="l-ordre" checked> S'ouvre seulement quand la leçon d'avant est finie</label>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">SOUS-TITRES</span>
+            <div class="fichier"><span class="pic"><svg><use href="#i-doc"/></svg></span><div><b>demeler-sans-casser.vtt</b><small>Français · relu</small></div><button class="mini" type="button" aria-label="Remplacer les sous-titres"><svg><use href="#i-crayon"/></svg></button></div>
+          </div>
+          <div class="bloc grille">
+            <div class="bloc-tete" style="margin:0"><span class="etq">FICHIERS À TÉLÉCHARGER</span></div>
+            <div class="fichier"><span class="pic"><svg><use href="#i-doc"/></svg></span><div><b>Fiche technique du démêlage</b><small>PDF · à fournir par l'école</small></div><button class="mini" type="button" aria-label="Retirer le fichier"><svg><use href="#i-corbeille"/></svg></button></div>
+            <div class="fichier"><span class="pic"><svg><use href="#i-peigne"/></svg></span><div><b>Liste du matériel</b><small>Texte · à confirmer</small></div><button class="mini" type="button" aria-label="Retirer le fichier"><svg><use href="#i-corbeille"/></svg></button></div>
+            <label class="depot"><input type="file" id="l-fichier"><svg><use href="#i-upload"/></svg><b>Ajouter un fichier</b></label>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">CETTE LEÇON EN CHIFFRES</span>
+            <p style="font-size:15px"><b class="or" style="font:700 28px var(--cap)">71 %</b> des élèves la regardent jusqu'au bout. 6 questions posées dessus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modifier un quiz -->
+    <section class="ecran" id="quiz-edit" aria-labelledby="t-quiz">
+      <div class="barre-haut"><a class="retour" href="#programme"><svg><use href="#i-retour"/></svg>Programme de la formation</a><div class="actions"><button class="btn btn-or" type="button" data-toast="Quiz enregistré.">Enregistrer le quiz</button></div></div>
+      <span class="etq">PARTIE 1 · AVANT LE BADGE DIAGNOSTIC</span>
+      <h1 class="titre-ecran" id="t-quiz" style="margin-top:8px">Quiz de la partie 1</h1>
+      <div class="grille g-large" style="margin-top:22px;align-items:start">
+        <div class="grille" id="questions-q"></div>
+        <div class="grille">
+          <div class="bloc grille">
+            <div class="champ"><label for="qz-seuil">Pour réussir</label><select id="qz-seuil"><option>2 bonnes réponses sur 3</option><option selected>3 bonnes réponses sur 3</option></select></div>
+            <div class="champ"><label for="qz-pts">Points gagnés</label><input id="qz-pts" inputmode="numeric" value="30"></div>
+            <label class="case"><input type="checkbox" id="qz-retente" checked> L'élève peut recommencer tout de suite</label>
+            <label class="case"><input type="checkbox" id="qz-expl" checked> Montrer l'explication après chaque réponse</label>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">EN CAS DE RÉUSSITE</span>
+            <div style="display:flex;gap:12px;align-items:center"><img src="img/badges/diagnostic.png" alt="" style="width:56px"><div><b>Badge Diagnostic</b><small class="sable" style="display:block">+50 points, la partie 2 s'ouvre</small></div></div>
+          </div>
+          <button class="btn btn-ligne" type="button" id="b-question"><svg><use href="#i-plus"/></svg>Ajouter une question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges et points -->
+    <section class="ecran" id="badges" aria-labelledby="t-bdg">
+      <div class="tete-ecran"><div><span class="etq">BADGES ET POINTS</span><h1 class="titre-ecran" id="t-bdg" style="margin-top:8px">Ce que les élèves gagnent</h1><p class="chapeau">Des récompenses symboliques : points d'or, badges et vidéos bonus. Aucun cadeau physique.</p></div><div class="actions"><button class="btn btn-or" type="button" data-toast="Barème et paliers enregistrés.">Enregistrer</button></div></div>
+      <div class="grille g2" style="align-items:start">
+        <div class="bloc grille">
+          <span class="etq">BARÈME DES POINTS</span>
+          <div class="bareme">
+            <div class="l"><label for="b-lecon">Une leçon terminée</label><input id="b-lecon" inputmode="numeric" value="10"></div>
+            <div class="l"><label for="b-quiz">Un quiz réussi</label><input id="b-quiz" inputmode="numeric" value="30"></div>
+            <div class="l"><label for="b-badge">Un badge gagné</label><input id="b-badge" inputmode="numeric" value="50"></div>
+            <div class="l"><label for="b-achat">Bonus de bienvenue après un achat</label><input id="b-achat" inputmode="numeric" value="20"></div>
+          </div>
+          <span class="etq" style="margin-top:6px">CE QUE L'ÉLÈVE LIT</span>
+          <p class="vu-eleve" id="vu-eleve"></p>
+        </div>
+        <div class="bloc grille">
+          <div class="bloc-tete" style="margin:0"><span class="etq">PALIERS DE POINTS</span><button class="lien" type="button" data-toast="Nouveau palier ajouté en bas de la liste.">Ajouter un palier</button></div>
+          <ul class="paliers">
+            <li><span class="v">300</span><div><b>Un démêlage rapide</b><small>Vidéo bonus</small></div><button class="mini" type="button" aria-label="Modifier ce palier"><svg><use href="#i-crayon"/></svg></button></li>
+            <li><span class="v">500</span><div><b>Ta grille de prix</b><small>Fiche pratique à télécharger</small></div><button class="mini" type="button" aria-label="Modifier ce palier"><svg><use href="#i-crayon"/></svg></button></li>
+            <li><span class="v">800</span><div><b>Merline répond à ta question</b><small>Une réponse en vidéo</small></div><button class="mini" type="button" aria-label="Modifier ce palier"><svg><use href="#i-crayon"/></svg></button></li>
+          </ul>
+          <p class="sable petit">Paliers repris de l'espace élève, à choisir avec Merline.</p>
+        </div>
+      </div>
+      <div class="titre-section"><h2>Les badges</h2><button class="lien" type="button" data-ouvre="fen-badge">Créer un badge</button></div>
+      <div class="bdg" id="liste-badges"></div>
+      <div class="titre-section"><h2>Les coffres bonus</h2><span class="sable petit">Un coffre s'ouvre quand l'élève finit la leçon juste avant</span></div>
+      <div class="tab-wrap">
+        <table class="stack">
+          <thead><tr><th>Coffre</th><th>Contenu</th><th>Ouvert par</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Partie 1</b></td><td>Vidéo « Les 3 erreurs du démêlage »</td><td>58 élèves</td><td><button class="mini" type="button" aria-label="Modifier le coffre de la partie 1"><svg><use href="#i-crayon"/></svg></button></td></tr>
+            <tr><td><b>Partie 2</b></td><td>+40 points</td><td>31 élèves</td><td><button class="mini" type="button" aria-label="Modifier le coffre de la partie 2"><svg><use href="#i-crayon"/></svg></button></td></tr>
+            <tr><td><b>Partie 3</b></td><td>Vidéo « Une prothèse en 20 minutes »</td><td>12 élèves</td><td><button class="mini" type="button" aria-label="Modifier le coffre de la partie 3"><svg><use href="#i-crayon"/></svg></button></td></tr>
+            <tr><td><b>Partie 4</b></td><td><span class="etat x">Vide</span></td><td>0 élève</td><td><button class="mini" type="button" aria-label="Modifier le coffre de la partie 4"><svg><use href="#i-crayon"/></svg></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Élèves -->
+    <section class="ecran" id="eleves" aria-labelledby="t-el">
+      <div class="tete-ecran"><div><span class="etq">ÉLÈVES</span><h1 class="titre-ecran" id="t-el" style="margin-top:8px">376 élèves inscrites</h1><p class="chapeau">64 ont acheté au moins une formation, 312 ont un compte gratuit.</p></div><div class="actions"><button class="btn btn-ligne" type="button" data-toast="Liste copiée : 10 lignes, au format tableur.">Copier la liste</button><button class="btn btn-or" type="button" data-ouvre="fen-eleve"><svg><use href="#i-plus"/></svg>Ajouter une élève</button></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+        <label class="cherche" for="cherche-e"><svg><use href="#i-loupe"/></svg><input id="cherche-e" type="search" placeholder="Nom ou e-mail"></label>
+        <div class="filtres" role="group" aria-label="Filtrer les élèves" id="filtres-e">
+          <button type="button" aria-pressed="true" data-f="tout">Toutes</button>
+          <button type="button" aria-pressed="false" data-f="payante">Payantes</button>
+          <button type="button" aria-pressed="false" data-f="gratuit">Compte gratuit</button>
+          <button type="button" aria-pressed="false" data-f="retard">Échéance en retard</button>
+          <button type="button" aria-pressed="false" data-f="inactive">Sans nouvelles depuis 7 jours</button>
+        </div>
+      </div>
+      <div class="tab-wrap">
+        <table class="stack">
+          <thead><tr><th>Élève</th><th>Formation</th><th>Progression</th><th>Points</th><th>Dernière visite</th><th>Paiement</th></tr></thead>
+          <tbody id="t-eleves"></tbody>
+        </table>
+      </div>
+      <p class="sable petit" style="margin-top:12px" id="compte-e"></p>
+    </section>
+
+    <!-- Fiche élève -->
+    <section class="ecran" id="eleve" aria-labelledby="t-fe">
+      <div class="barre-haut"><a class="retour" href="#eleves"><svg><use href="#i-retour"/></svg>Toutes les élèves</a></div>
+      <div class="carte-eleve"><span class="ini" id="fe-ini">A</span><div><h1 class="titre-ecran" id="t-fe" style="font-size:clamp(28px,3.6vw,42px)">Awa D.</h1><p class="sable" id="fe-sous">awa@exemple.fr · inscrite le 22 décembre 2026</p></div></div>
+      <div class="grille g-large" style="margin-top:22px;align-items:start">
+        <div class="grille">
+          <div class="bloc">
+            <div class="bloc-tete"><h2 id="fe-form">Les bases de la coiffure afro</h2><span class="etat r" id="fe-pct">38 %</span></div>
+            <div class="parts-e" id="fe-parts"></div>
+          </div>
+          <div class="bloc">
+            <div class="bloc-tete"><h2>Échéances</h2><span class="sable petit" id="fe-mode">En 3 fois, un paiement par mois</span></div>
+            <ol class="ech" id="fe-ech"></ol>
+          </div>
+          <div class="bloc">
+            <div class="bloc-tete"><h2>Badges et points</h2><b class="or" style="font:700 24px var(--cap)" id="fe-pts">240 points</b></div>
+            <div class="badges-e" id="fe-badges"></div>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">NOTE INTERNE</span>
+            <div class="champ"><label for="fe-note">Visible seulement par l'équipe</label><textarea id="fe-note" placeholder="Par exemple : a demandé un délai pour l'échéance de janvier"></textarea></div>
+          </div>
+        </div>
+        <div class="grille">
+          <div class="bloc grille">
+            <span class="etq">ACTIONS</span>
+            <div class="liste-act">
+              <a href="#questions"><svg><use href="#i-bulle"/></svg>Lui écrire</a>
+              <button type="button" data-ouvre="fen-ouvrir"><svg><use href="#i-cadenas"/></svg>Ouvrir une partie à la main</button>
+              <button type="button" data-ouvre="fen-offrir"><svg><use href="#i-cadeau"/></svg>Offrir une formation</button>
+              <button type="button" data-ouvre="fen-points"><svg><use href="#i-etoile"/></svg>Ajouter ou retirer des points</button>
+              <button type="button" data-toast="Lien envoyé à son adresse e-mail pour choisir un nouveau mot de passe."><svg><use href="#i-envoi"/></svg>Envoyer un lien de mot de passe</button>
+              <button type="button" data-toast="Données de l'élève copiées, au format demandé par la loi (RGPD)."><svg><use href="#i-telecharger"/></svg>Exporter ses données</button>
+              <button type="button" class="rouge" data-ouvre="fen-suspendre"><svg><use href="#i-cadenas"/></svg>Suspendre le compte</button>
+            </div>
+          </div>
+          <div class="bloc">
+            <span class="etq">SON ACTIVITÉ</span>
+            <ul class="net journal" style="margin-top:8px" id="fe-act"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions et messages -->
+    <section class="ecran" id="questions" aria-labelledby="t-qs">
+      <div class="tete-ecran"><div><span class="etq">QUESTIONS ET MESSAGES</span><h1 class="titre-ecran" id="t-qs" style="margin-top:8px">Réponds aux élèves</h1><p class="chapeau">Les questions posées sous une leçon et les messages privés arrivent ici. La réponse part au nom de Merline.</p></div></div>
+      <div class="filtres" role="group" aria-label="Filtrer les questions" id="filtres-q" style="margin-bottom:16px">
+        <button type="button" aria-pressed="true" data-f="attente">Sans réponse</button>
+        <button type="button" aria-pressed="false" data-f="tout">Toutes</button>
+        <button type="button" aria-pressed="false" data-f="lecon">Sous une leçon</button>
+        <button type="button" aria-pressed="false" data-f="prive">Messages privés</button>
+      </div>
+      <div class="boite">
+        <div class="convs" id="convs"></div>
+        <div class="bloc discussion">
+          <div class="contexte" id="q-contexte"></div>
+          <div class="msgs" id="q-msgs"></div>
+          <div class="modeles" aria-label="Réponses toutes prêtes">
+            <button type="button" data-modele="Très bonne question. Je te montre ça en détail dans la vidéo bonus de la partie.">Voir la vidéo bonus</button>
+            <button type="button" data-modele="Reprends le chapitre 3 de la leçon, je le montre au ralenti.">Revoir un chapitre</button>
+            <button type="button" data-modele="Envoie-moi une photo de ton résultat ici, je te dis quoi corriger.">Demander une photo</button>
+          </div>
+          <form class="grille" id="f-rep">
+            <div class="champ"><label for="q-rep">Ta réponse</label><textarea id="q-rep" placeholder="Écris ta réponse"></textarea></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+              <label class="case" style="font-size:14px"><input type="checkbox" id="q-public" checked> Visible par toutes les élèves de la leçon</label>
+              <button class="btn btn-creme" type="submit"><svg><use href="#i-envoi"/></svg>Envoyer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Communauté -->
+    <section class="ecran" id="communaute" aria-labelledby="t-com">
+      <div class="tete-ecran"><div><span class="etq">COMMUNAUTÉ</span><h1 class="titre-ecran" id="t-com" style="margin-top:8px">Publications à valider</h1><p class="chapeau">Rien ne s'affiche dans la communauté sans ton accord. Une photo de cliente demande son accord écrit.</p></div>
+        <div class="actions"><label class="case" style="font-size:14px"><span class="inter"><input type="checkbox" id="mod-auto"><i></i></span> Publier sans validation les messages sans photo</label></div>
+      </div>
+      <div class="posts" id="posts"></div>
+      <p class="sable" id="posts-vide" hidden style="margin-top:12px">Tout est validé. Les prochaines publications arriveront ici.</p>
+    </section>
+
+    <!-- Paiements -->
+    <section class="ecran" id="paiements" aria-labelledby="t-pay">
+      <div class="tete-ecran"><div><span class="etq">PAIEMENTS</span><h1 class="titre-ecran" id="t-pay" style="margin-top:8px">Paiements et échéances</h1></div></div>
+      <div class="bandeau-info"><span class="pic"><svg><use href="#i-carte"/></svg></span><div><b>Le prestataire de paiement n'est pas encore choisi.</b><p class="sable" style="font-size:14px">Les montants, encaissements et factures se rempliront une fois le prestataire branché. Les échéances et l'ouverture des parties fonctionnent déjà ainsi dans la maquette.</p></div><a class="btn btn-ligne" href="#reglages">Voir les réglages</a></div>
+      <div class="kpis">
+        <div class="kpi"><small>PAYÉES EN UNE FOIS</small><b class="or">23</b><span>Accès à vie</span></div>
+        <div class="kpi"><small>EN PLUSIEURS FOIS</small><b class="or">41</b><span>Dont 29 chaque mois</span></div>
+        <div class="kpi"><small>ÉCHÉANCES CE MOIS</small><b class="or">38</b><span class="haut">35 payées</span></div>
+        <div class="kpi"><small>EN RETARD</small><b style="color:var(--alerte)">3</b><span>Partie suivante fermée</span></div>
+      </div>
+      <div class="onglets" role="tablist" aria-label="Paiements" data-onglets="pay" style="margin-top:22px">
+        <button role="tab" aria-selected="true" aria-controls="py-retard" id="oy-retard">En retard</button>
+        <button role="tab" aria-selected="false" aria-controls="py-avenir" id="oy-avenir">À venir</button>
+        <button role="tab" aria-selected="false" aria-controls="py-fact" id="oy-fact">Factures</button>
+        <button role="tab" aria-selected="false" aria-controls="py-regles" id="oy-regles">Règles</button>
+      </div>
+      <div class="panneau" role="tabpanel" id="py-retard" aria-labelledby="oy-retard">
+        <div class="tab-wrap">
+          <table class="stack">
+            <thead><tr><th>Élève</th><th>Échéance</th><th>Date prévue</th><th>Ce qu'elle ouvre</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="qui"><span class="ini">K</span><div><b>Kadiatou B.</b><small>Locks</small></div></div></td><td>2 sur 4</td><td>15 déc. · <span class="etat x">14 jours</span></td><td>Partie 3</td><td><div style="display:flex;gap:6px"><button class="btn btn-ligne" type="button" data-toast="Rappel envoyé à Kadiatou B. par e-mail et notification.">Relancer</button><button class="btn btn-ligne" type="button" data-ouvre="fen-ouvrir">Ouvrir quand même</button></div></td></tr>
+              <tr><td><div class="qui"><span class="ini">S</span><div><b>Sarah N.</b><small>Les bases</small></div></div></td><td>2 sur 3</td><td>22 déc. · <span class="etat x">7 jours</span></td><td>Partie 3</td><td><div style="display:flex;gap:6px"><button class="btn btn-ligne" type="button" data-toast="Rappel envoyé à Sarah N. par e-mail et notification.">Relancer</button><button class="btn btn-ligne" type="button" data-ouvre="fen-ouvrir">Ouvrir quand même</button></div></td></tr>
+              <tr><td><div class="qui"><span class="ini">C</span><div><b>Christelle A.</b><small>Coloration</small></div></div></td><td>3 sur 3</td><td>26 déc. · <span class="etat x">3 jours</span></td><td>Partie 5 et attestation</td><td><div style="display:flex;gap:6px"><button class="btn btn-ligne" type="button" data-toast="Rappel envoyé à Christelle A. par e-mail et notification.">Relancer</button><button class="btn btn-ligne" type="button" data-ouvre="fen-ouvrir">Ouvrir quand même</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panneau" role="tabpanel" id="py-avenir" aria-labelledby="oy-avenir" hidden>
+        <div class="tab-wrap">
+          <table class="stack">
+            <thead><tr><th>Date</th><th>Élève</th><th>Formation</th><th>Échéance</th></tr></thead>
+            <tbody>
+              <tr><td>5 janv.</td><td>Nadia T.</td><td>Les bases · toutes les 2 semaines</td><td>3 sur 4</td></tr>
+              <tr><td>12 janv.</td><td>Fatou K.</td><td>Les bases · chaque mois</td><td>3 sur 3</td></tr>
+              <tr><td>22 janv.</td><td>Awa D.</td><td>Les bases · chaque mois</td><td>2 sur 3</td></tr>
+              <tr><td>22 janv.</td><td>Grâce L.</td><td>Coloration · chaque mois</td><td>3 sur 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sable petit" style="margin-top:10px">Chaque élève reçoit un rappel 3 jours avant.</p>
+      </div>
+      <div class="panneau" role="tabpanel" id="py-fact" aria-labelledby="oy-fact" hidden>
+        <div class="bloc grille">
+          <p>Les factures sont créées par le prestataire de paiement à chaque encaissement, puis envoyées à l'élève et rangées ici.</p>
+          <div class="fichier"><span class="pic"><svg><use href="#i-doc"/></svg></span><div><b>Échéance 1 sur 3 · Awa D. · 22 déc. 2026</b><small>Les bases de la coiffure afro · montant à définir</small></div><button class="mini" type="button" aria-label="Renvoyer la facture" data-toast="Facture renvoyée à Awa D."><svg><use href="#i-envoi"/></svg></button></div>
+          <div class="fichier"><span class="pic"><svg><use href="#i-doc"/></svg></span><div><b>Paiement en une fois · Mariam S. · 20 déc. 2026</b><small>Pack Pro · montant à définir</small></div><button class="mini" type="button" aria-label="Renvoyer la facture" data-toast="Facture renvoyée à Mariam S."><svg><use href="#i-envoi"/></svg></button></div>
+        </div>
+      </div>
+      <div class="panneau" role="tabpanel" id="py-regles" aria-labelledby="oy-regles" hidden>
+        <div class="grille g2" style="align-items:start">
+          <div class="bloc grille">
+            <span class="etq">SI UNE ÉCHÉANCE N'EST PAS PAYÉE</span>
+            <label class="case"><input type="radio" name="retard" id="r-ferme" checked> La partie suivante reste fermée, ce qui est ouvert reste ouvert</label>
+            <label class="case"><input type="radio" name="retard" id="r-delai"> Laisser 7 jours de délai avant de fermer</label>
+            <div class="champ"><label for="r-rappel">Rappel avant chaque échéance</label><select id="r-rappel"><option>1 jour avant</option><option selected>3 jours avant</option><option>7 jours avant</option></select></div>
+            <div class="champ"><label for="r-relance">Relances après un retard</label><select id="r-relance"><option>Aucune</option><option selected>À 1, 3 et 7 jours</option><option>Chaque jour pendant 7 jours</option></select></div>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">QUAND TOUT EST PAYÉ</span>
+            <p>L'accès devient à vie, comme pour un paiement en une fois.</p>
+            <span class="etq" style="margin-top:6px">REMBOURSEMENT</span>
+            <div class="champ"><label for="r-remb">Délai de rétractation affiché</label><select id="r-remb"><option selected>14 jours, si moins de 3 leçons payantes vues</option><option>Pas de remboursement après l'accès</option></select><small>Règle à valider avec Merline et ses conditions de vente.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packs -->
+    <section class="ecran" id="packs" aria-labelledby="t-pk">
+      <div class="tete-ecran"><div><span class="etq">PACKS ET PROMOS</span><h1 class="titre-ecran" id="t-pk" style="margin-top:8px">Les packs vendus sur le site</h1><p class="chapeau">Coche les formations de chaque pack. La page Packs du site et le paiement se mettent à jour.</p></div><div class="actions"><button class="btn btn-or" type="button" data-toast="Packs enregistrés. La page Packs du site est à jour.">Enregistrer</button></div></div>
+      <div class="packs-a" id="packs-a"></div>
+      <div class="titre-section"><h2>Codes promo</h2><button class="lien" type="button" data-ouvre="fen-promo">Créer un code</button></div>
+      <div class="tab-wrap">
+        <table class="stack">
+          <thead><tr><th>Code</th><th>Réduction</th><th>Valable sur</th><th>Utilisé</th><th>État</th></tr></thead>
+          <tbody>
+            <tr><td><b>JANVIER27</b></td><td>À définir</td><td>Tous les packs</td><td>0 fois</td><td><span class="etat br">Brouillon</span></td></tr>
+            <tr><td><b>FACEBOOK50K</b></td><td>À définir</td><td>Pack Essentiel</td><td>0 fois</td><td><span class="etat br">Brouillon</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Formation en salle -->
+    <section class="ecran" id="sessions" aria-labelledby="t-ss">
+      <div class="tete-ecran"><div><span class="etq">FORMATION EN SALLE · SESSION UNIQUE</span><h1 class="titre-ecran" id="t-ss" style="margin-top:8px">4 jours à Paris 10e, du 11 au 14 janvier</h1></div><div class="actions"><label class="case" style="font-size:14px"><span class="inter"><input type="checkbox" id="s-ouvert" checked><i></i></span> Réservations ouvertes</label></div></div>
+      <div class="grille g-large" style="align-items:start">
+        <div class="grille">
+          <div class="bloc grille">
+            <div class="bloc-tete" style="margin:0"><h2>Places</h2><b class="or" style="font:700 26px var(--cap)">7 sur 12</b></div>
+            <div class="places" id="places"></div>
+            <div class="champs-2">
+              <div class="champ"><label for="s-max">Nombre de places</label><input id="s-max" inputmode="numeric" value="12"></div>
+              <div class="champ"><label for="s-prix">Prix</label><input id="s-prix" placeholder="À définir"></div>
+            </div>
+          </div>
+          <div class="bloc">
+            <div class="bloc-tete"><h2>Inscrites</h2><button class="lien" type="button" data-toast="Message préparé pour les 7 inscrites : à relire avant l'envoi.">Écrire aux inscrites</button></div>
+            <div class="tab-wrap" style="border:0">
+              <table class="stack">
+                <thead><tr><th>Élève</th><th>Réservé le</th><th>Paiement</th></tr></thead>
+                <tbody>
+                  <tr><td>Mariam S.</td><td>28 déc.</td><td><span class="etat pub">Payé</span></td></tr>
+                  <tr><td>Fatou K.</td><td>20 déc.</td><td><span class="etat r">2 fois · 1 sur 2</span></td></tr>
+                  <tr><td>Awa D.</td><td>22 déc.</td><td><span class="etat pub">Payé</span></td></tr>
+                  <tr><td>Nadia T.</td><td>18 déc.</td><td><span class="etat pub">Payé</span></td></tr>
+                  <tr><td>3 autres</td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="grille">
+          <div class="bloc grille">
+            <span class="etq">PROGRAMME DES 4 JOURS</span>
+            <div class="champ"><label for="s-j1">Lundi 11</label><input id="s-j1" value="Diagnostic capillaire et démêlage"></div>
+            <div class="champ"><label for="s-j2">Mardi 12</label><input id="s-j2" value="Extensions brésiliennes"></div>
+            <div class="champ"><label for="s-j3">Mercredi 13</label><input id="s-j3" value="Prothèse capillaire"></div>
+            <div class="champ"><label for="s-j4">Jeudi 14</label><input id="s-j4" value="Gestion du salon de coiffure"></div>
+            <div class="champ"><label for="s-adr">Adresse</label><input id="s-adr" placeholder="Adresse exacte à confirmer"></div>
+            <div class="champ"><label for="s-h">Horaires</label><input id="s-h" placeholder="Horaires à confirmer"></div>
+          </div>
+          <button class="btn btn-ligne" type="button" data-ouvre="fen-form"><svg><use href="#i-plus"/></svg>Programmer une autre session</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pages du site -->
+    <section class="ecran" id="pages" aria-labelledby="t-pg">
+      <div class="tete-ecran"><div><span class="etq">PAGES DU SITE</span><h1 class="titre-ecran" id="t-pg" style="margin-top:8px">Les textes du site public</h1><p class="chapeau">Modifie les textes sans toucher au code. Les changements partent en ligne quand tu publies.</p></div><div class="actions"><a class="btn btn-ligne" href="index.html"><svg><use href="#i-oeil"/></svg>Voir le site</a><button class="btn btn-or" type="button" data-toast="Page d'accueil publiée.">Publier</button></div></div>
+      <div class="boite">
+        <div class="pages-l" id="pages-l">
+          <button type="button" aria-pressed="true"><span><b>Accueil</b><small>Couverture, chiffres, avis</small></span><svg class="ic"><use href="#i-fleche"/></svg></button>
+          <button type="button" aria-pressed="false" data-toast="Maquette : la page Formation s'ouvrirait ici avec ses blocs."><span><b>Formation</b><small>Programme, Merline, questions fréquentes</small></span><svg class="ic"><use href="#i-fleche"/></svg></button>
+          <button type="button" aria-pressed="false" data-va="packs"><span><b>Packs</b><small>Se règle dans Packs et promos</small></span><svg class="ic"><use href="#i-fleche"/></svg></button>
+          <button type="button" aria-pressed="false" data-toast="Maquette : la page Inscription s'ouvrirait ici avec ses blocs."><span><b>Inscription</b><small>Textes du compte gratuit</small></span><svg class="ic"><use href="#i-fleche"/></svg></button>
+          <button type="button" aria-pressed="false" data-toast="Maquette : la page Contact s'ouvrirait ici avec ses blocs."><span><b>Contact</b><small>Adresse, WhatsApp, Facebook</small></span><svg class="ic"><use href="#i-fleche"/></svg></button>
+          <button type="button" aria-pressed="false" data-toast="Maquette : mentions légales et conditions de vente s'ouvriraient ici."><span><b>Mentions et conditions</b><small>Textes légaux</small></span><svg class="ic"><use href="#i-fleche"/></svg></button>
+        </div>
+        <div class="blocs-p">
+          <div class="bp">
+            <div class="t"><b>Couverture</b><span class="etat pub">En ligne</span></div>
+            <div class="champ"><label for="pg-titre">Grand titre</label><input id="pg-titre" value="Forme-toi aujourd'hui, réussis demain."></div>
+            <div class="champ"><label for="pg-sous">Texte sous le titre</label><textarea id="pg-sous">Des formations en ligne avec Merline Djounzo : diagnostic, démêlage, extensions brésiliennes, prothèse capillaire et gestion du salon. Crée ton compte, les 3 premières vidéos sont offertes.</textarea></div>
+            <div class="champ"><label for="pg-bandeau">Bandeau d'annonce</label><input id="pg-bandeau" value="En janvier, une session unique de 4 jours en salle à Paris 10e"></div>
+          </div>
+          <div class="bp">
+            <div class="t"><b>Chiffres</b><span class="etat pub">En ligne</span></div>
+            <div class="chiffres-a">
+              <div class="champ"><label for="pg-c1">Ans de métier</label><input id="pg-c1" value="20+"></div>
+              <div class="champ"><label for="pg-c2">Vidéos offertes</label><input id="pg-c2" value="3"></div>
+              <div class="champ"><label for="pg-c3">Gestes au programme</label><input id="pg-c3" value="5"></div>
+              <div class="champ"><label for="pg-c4">Abonnés Facebook</label><input id="pg-c4" value="50K"></div>
+            </div>
+          </div>
+          <div class="bp">
+            <div class="t"><b>Avis d'élèves</b><span class="etat br">Vide</span></div>
+            <p class="sable" style="font-size:14px">Un avis s'affiche seulement avec le prénom, la ville et l'accord écrit de l'élève.</p>
+            <div class="champs-2">
+              <div class="champ"><label for="pg-av-n">Prénom et ville</label><input id="pg-av-n" placeholder="Prénom, ville"></div>
+              <div class="champ"><label for="pg-av-a">Accord écrit</label><label class="depot" style="padding:12px"><input type="file" id="pg-av-a"><b style="font-size:14px">Joindre l'accord</b></label></div>
+            </div>
+            <div class="champ"><label for="pg-av-t">Ce qu'elle dit, avec ses mots</label><textarea id="pg-av-t" placeholder="Son avis, sans le réécrire"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire de contact -->
+    <section class="ecran" id="contacts" aria-labelledby="t-ct">
+      <div class="tete-ecran"><div><span class="etq">CONTACT</span><h1 class="titre-ecran" id="t-ct" style="margin-top:8px">Les demandes reçues</h1><p class="chapeau">Les messages du formulaire de contact et les adresses laissées pour « Recevoir les dates ».</p></div></div>
+      <div class="onglets" role="tablist" aria-label="Contact" data-onglets="ct">
+        <button role="tab" aria-selected="true" aria-controls="ct-dem" id="oc-dem">Demandes · 2 nouvelles</button>
+        <button role="tab" aria-selected="false" aria-controls="ct-lettre" id="oc-lettre">Liste « Recevoir les dates » · 186</button>
+      </div>
+      <div class="panneau" role="tabpanel" id="ct-dem" aria-labelledby="oc-dem">
+        <div class="tab-wrap">
+          <table class="stack">
+            <thead><tr><th>De</th><th>Sujet</th><th>Message</th><th>Reçu</th><th>État</th></tr></thead>
+            <tbody>
+              <tr><td><b>Ruth E.</b></td><td>Un paiement ou un financement</td><td>Est-ce que la formation peut être prise en charge par mon OPCO ?</td><td>aujourd'hui</td><td><span class="etat r">Nouvelle</span></td></tr>
+              <tr><td><b>Linda P.</b></td><td>La formation en salle de janvier</td><td>Reste-t-il une place, et faut-il apporter son matériel ?</td><td>hier</td><td><span class="etat r">Nouvelle</span></td></tr>
+              <tr><td><b>Océane B.</b></td><td>Mon espace élève</td><td>Je n'ai pas reçu l'e-mail pour créer mon mot de passe.</td><td>26 déc.</td><td><span class="etat a">Répondue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panneau" role="tabpanel" id="ct-lettre" aria-labelledby="oc-lettre" hidden>
+        <div class="bloc grille" style="max-width:640px">
+          <p><b class="or" style="font:700 40px var(--cap)">186</b> adresses laissées depuis le pied de page du site.</p>
+          <p class="sable" style="font-size:14px">Ces personnes ont demandé à recevoir les dates des prochaines sessions. Elles ne reçoivent rien d'autre.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-creme" type="button" data-va="annonces">Annoncer une session</button><button class="btn btn-ligne" type="button" data-toast="Liste copiée : 186 adresses.">Copier les adresses</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Annonces et e-mails -->
+    <section class="ecran" id="annonces" aria-labelledby="t-an">
+      <div class="tete-ecran"><div><span class="etq">ANNONCES ET E-MAILS</span><h1 class="titre-ecran" id="t-an" style="margin-top:8px">Parler à toutes les élèves</h1></div></div>
+      <div class="grille g2" style="align-items:start">
+        <form class="bloc grille" id="f-annonce">
+          <span class="etq">NOUVELLE ANNONCE</span>
+          <div class="champ"><label for="an-qui">À qui</label><select id="an-qui"><option value="376">Toutes les élèves (376)</option><option value="64">Élèves payantes (64)</option><option value="312">Comptes gratuits (312)</option><option value="186">Liste « Recevoir les dates » (186)</option><option value="7">Inscrites à la session de janvier (7)</option></select></div>
+          <div class="champ"><label for="an-titre">Titre</label><input id="an-titre" value="Plus que 5 places pour janvier"></div>
+          <div class="champ"><label for="an-txt">Message</label><textarea id="an-txt">La session de 4 jours à Paris 10e commence le 11 janvier. Il reste 5 places.</textarea></div>
+          <span class="lab" style="font-size:14px;font-weight:600">Envoyer par</span>
+          <label class="case"><input type="checkbox" id="an-app" checked> Notification dans l'application</label>
+          <label class="case"><input type="checkbox" id="an-mail" checked> E-mail</label>
+          <button class="btn btn-creme" type="submit"><svg><use href="#i-envoi"/></svg>Préparer l'envoi</button>
+          <p class="sable petit">Une dernière fenêtre récapitule avant que l'annonce parte.</p>
+        </form>
+        <div class="bloc">
+          <div class="bloc-tete"><h2>E-mails automatiques</h2></div>
+          <div class="liste-act" id="mails-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Équipe et accès -->
+    <section class="ecran" id="equipe" aria-labelledby="t-eq">
+      <div class="tete-ecran"><div><span class="etq">ÉQUIPE ET ACCÈS</span><h1 class="titre-ecran" id="t-eq" style="margin-top:8px">Qui peut faire quoi</h1></div><div class="actions"><button class="btn btn-or" type="button" data-ouvre="fen-inviter"><svg><use href="#i-plus"/></svg>Inviter une personne</button></div></div>
+      <div class="tab-wrap">
+        <table class="stack">
+          <thead><tr><th>Personne</th><th>Rôle</th><th>Accès</th><th>Double vérification</th></tr></thead>
+          <tbody>
+            <tr><td><div class="qui"><span class="ini">M</span><div><b>Merline Djounzo</b><small>Formatrice</small></div></div></td><td><span class="etat v">Administratrice</span></td><td>Tout</td><td><span class="etat pub">Activée</span></td></tr>
+            <tr><td><div class="qui"><span class="ini">E</span><div><b>Exemple d'assistante</b><small>Invitation envoyée</small></div></div></td><td><span class="etat r">Assistante</span></td><td>Questions, communauté, élèves (sans paiements)</td><td><span class="etat a">En attente</span></td></tr>
+            <tr><td><div class="qui"><span class="ini">D</span><div><b>Développeur</b><small>Maintenance</small></div></div></td><td><span class="etat a">Technique</span></td><td>Réglages et contenus, sans données de paiement</td><td><span class="etat pub">Activée</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="titre-section"><h2>Journal d'activité</h2><span class="sable petit">Chaque action de l'équipe est notée ici</span></div>
+      <div class="bloc">
+        <ul class="net journal">
+          <li><time>29 déc. 10:12</time><span><b>Merline</b> a répondu à une question sur « Démêler sans casser »</span></li>
+          <li><time>28 déc. 18:40</time><span><b>Merline</b> a déplacé « Coffre bonus » avant « Choisir les soins » dans la partie 1</span></li>
+          <li><time>28 déc. 17:05</time><span><b>Merline</b> a ouvert la partie 3 à la main pour Grâce L.</span></li>
+          <li><time>27 déc. 09:30</time><span><b>Développeur</b> a changé l'image de couverture de « Locks »</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Réglages -->
+    <section class="ecran" id="reglages" aria-labelledby="t-rg">
+      <div class="tete-ecran"><div><span class="etq">RÉGLAGES</span><h1 class="titre-ecran" id="t-rg" style="margin-top:8px">Réglages de l'école</h1></div><div class="actions"><button class="btn btn-or" type="button" data-toast="Réglages enregistrés.">Enregistrer</button></div></div>
+      <div class="grille g2" style="align-items:start">
+        <div class="bloc grille">
+          <span class="etq">L'ÉCOLE</span>
+          <div class="champ"><label for="rg-nom">Nom</label><input id="rg-nom" value="Merline Académie"></div>
+          <div class="champ"><label for="rg-mail">E-mail qui envoie les messages</label><input id="rg-mail" placeholder="Adresse de l'école, à créer"></div>
+          <div class="champ"><label for="rg-wa">Numéro WhatsApp de l'école</label><input id="rg-wa" placeholder="À confirmer"></div>
+          <span class="etq" style="margin-top:6px">L'APPLICATION SUR LE TÉLÉPHONE</span>
+          <div style="display:flex;gap:14px;align-items:center"><img src="img/monogramme.png" alt="Icône actuelle de l'application" style="width:64px;height:64px;border-radius:16px;background:var(--noir);padding:8px;border:1px solid var(--trait)"><div><b>Merline Académie</b><p class="sable" style="font-size:14px">Nom et icône sur l'écran d'accueil</p></div></div>
+        </div>
+        <div class="grille">
+          <div class="bloc grille">
+            <span class="etq">SERVICES À BRANCHER</span>
+            <div class="fichier"><span class="pic"><svg><use href="#i-carte"/></svg></span><div><b>Paiement en ligne</b><small>Prestataire à choisir</small></div><span class="etat br">À brancher</span></div>
+            <div class="fichier"><span class="pic"><svg><use href="#i-video"/></svg></span><div><b>Hébergement des vidéos</b><small>Lecture protégée, sans téléchargement</small></div><span class="etat br">À brancher</span></div>
+            <div class="fichier"><span class="pic"><svg><use href="#i-enveloppe"/></svg></span><div><b>Envoi des e-mails</b><small>Accès, rappels, factures</small></div><span class="etat br">À brancher</span></div>
+          </div>
+          <div class="bloc grille">
+            <span class="etq">SÉCURITÉ ET DONNÉES</span>
+            <label class="case" style="justify-content:space-between"><span>Double vérification pour l'équipe</span><span class="inter"><input type="checkbox" id="rg-2fa" checked><i></i></span></label>
+            <label class="case" style="justify-content:space-between"><span>Une seule connexion à la fois par élève</span><span class="inter"><input type="checkbox" id="rg-une" checked><i></i></span></label>
+            <label class="case" style="justify-content:space-between"><span>Sauvegarde automatique chaque nuit</span><span class="inter"><input type="checkbox" id="rg-sauve" checked><i></i></span></label>
+            <p class="sable petit">Une élève peut demander l'export ou la suppression de ses données depuis sa fiche.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Fenêtres -->
+<div class="fen" id="fen-form" role="dialog" aria-modal="true" aria-labelledby="ff-t"><form class="carte" data-toast="Brouillon créé. Ajoute maintenant ses parties et ses leçons.">
+  <h2 id="ff-t">Nouvelle formation</h2>
+  <div class="champ"><label for="nf-titre">Titre</label><input id="nf-titre" placeholder="Par exemple : Tresses et nattes collées"></div>
+  <div class="champ"><label for="nf-type">Type</label><select id="nf-type"><option>En ligne, en parties</option><option>En salle, session à dates fixes</option></select></div>
+  <div class="champ"><label for="nf-parties">Nombre de parties pour commencer</label><select id="nf-parties"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-or" type="submit">Créer le brouillon</button></div>
+</form></div>
+
+<div class="fen" id="fen-ouvrir" role="dialog" aria-modal="true" aria-labelledby="fo-t"><form class="carte" data-toast="Partie ouverte. L'élève reçoit une notification.">
+  <h2 id="fo-t">Ouvrir une partie à la main</h2>
+  <p class="sable">Pour un geste commercial ou un retard accordé. L'échéance reste due.</p>
+  <div class="champ"><label for="fo-partie">Partie</label><select id="fo-partie"><option>Partie 3 · Prothèse capillaire</option><option>Partie 4 · Gestion du salon</option></select></div>
+  <div class="champ"><label for="fo-raison">Raison, pour le journal</label><input id="fo-raison" placeholder="Par exemple : délai accordé jusqu'au 5 janvier"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Ouvrir la partie</button></div>
+</form></div>
+
+<div class="fen" id="fen-offrir" role="dialog" aria-modal="true" aria-labelledby="fof-t"><form class="carte" data-toast="Formation offerte. Elle apparaît dans le compte de l'élève.">
+  <h2 id="fof-t">Offrir une formation</h2>
+  <div class="champ"><label for="fof-f">Formation</label><select id="fof-f"><option>Coloration sur cheveux afro</option><option>Locks : création et entretien</option><option>Coiffures de mariée</option></select></div>
+  <label class="case"><input type="checkbox" id="fof-tout" checked> Tout ouvrir tout de suite</label>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Offrir</button></div>
+</form></div>
+
+<div class="fen" id="fen-points" role="dialog" aria-modal="true" aria-labelledby="fp-t"><form class="carte" id="f-points">
+  <h2 id="fp-t">Ajouter ou retirer des points</h2>
+  <div class="champ"><label for="fp-n">Points (un nombre négatif en retire)</label><input id="fp-n" inputmode="numeric" value="20"></div>
+  <div class="champ"><label for="fp-r">Message pour l'élève</label><input id="fp-r" value="Merci pour ta belle réalisation dans la communauté."></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Valider</button></div>
+</form></div>
+
+<div class="fen" id="fen-suspendre" role="dialog" aria-modal="true" aria-labelledby="fs-t"><form class="carte" data-toast="Compte suspendu. L'élève ne peut plus se connecter, ses données sont gardées.">
+  <h2 id="fs-t">Suspendre ce compte ?</h2>
+  <p class="sable">L'élève ne pourra plus se connecter. Sa progression et ses paiements sont gardés, et tu peux réactiver le compte à tout moment.</p>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-danger" type="submit">Suspendre</button></div>
+</form></div>
+
+<div class="fen" id="fen-eleve" role="dialog" aria-modal="true" aria-labelledby="fe2-t"><form class="carte" data-toast="Élève ajoutée. Elle reçoit l'e-mail pour créer son mot de passe.">
+  <h2 id="fe2-t">Ajouter une élève</h2>
+  <p class="sable">Pour une élève qui a payé autrement, par exemple sur place.</p>
+  <div class="champs-2"><div class="champ"><label for="ne-p">Prénom</label><input id="ne-p"></div><div class="champ"><label for="ne-n">Nom</label><input id="ne-n"></div></div>
+  <div class="champ"><label for="ne-m">Adresse e-mail</label><input id="ne-m" type="email"></div>
+  <div class="champ"><label for="ne-f">Formation</label><select id="ne-f"><option>Aucune, compte gratuit</option><option>Les bases de la coiffure afro</option><option>Coloration sur cheveux afro</option></select></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Ajouter</button></div>
+</form></div>
+
+<div class="fen" id="fen-badge" role="dialog" aria-modal="true" aria-labelledby="fb-t"><form class="carte" data-toast="Badge créé.">
+  <h2 id="fb-t">Créer un badge</h2>
+  <div class="champ"><label for="nb-nom">Nom</label><input id="nb-nom" placeholder="Par exemple : 7 jours d'affilée"></div>
+  <div class="champ"><label for="nb-regle">Se gagne quand</label><select id="nb-regle"><option>Une partie est finie</option><option>Un quiz est réussi sans erreur</option><option>L'élève vient plusieurs jours d'affilée</option><option>Un total de points est atteint</option><option>Une formation est finie</option></select></div>
+  <label class="depot"><input type="file" id="nb-img" accept="image/*"><b>Image du badge</b><small class="sable">PNG carré, avec sa version grise</small></label>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Créer</button></div>
+</form></div>
+
+<div class="fen" id="fen-promo" role="dialog" aria-modal="true" aria-labelledby="fpr-t"><form class="carte" data-toast="Code promo créé en brouillon.">
+  <h2 id="fpr-t">Créer un code promo</h2>
+  <div class="champ"><label for="pr-code">Code</label><input id="pr-code" placeholder="EN MAJUSCULES"></div>
+  <div class="champs-2"><div class="champ"><label for="pr-val">Réduction</label><input id="pr-val" placeholder="En % ou en euros"></div><div class="champ"><label for="pr-fin">Jusqu'au</label><input id="pr-fin" type="date"></div></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Créer</button></div>
+</form></div>
+
+<div class="fen" id="fen-inviter" role="dialog" aria-modal="true" aria-labelledby="fi-t"><form class="carte" data-toast="Invitation prête. La personne reçoit un lien pour créer son accès.">
+  <h2 id="fi-t">Inviter une personne</h2>
+  <div class="champ"><label for="in-m">Adresse e-mail</label><input id="in-m" type="email"></div>
+  <div class="champ"><label for="in-r">Rôle</label><select id="in-r"><option>Assistante : questions, communauté, élèves</option><option>Technique : contenus et réglages</option><option>Administratrice : tout</option></select></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Annuler</button><button class="btn btn-creme" type="submit">Inviter</button></div>
+</form></div>
+
+<div class="fen" id="fen-envoi" role="dialog" aria-modal="true" aria-labelledby="fen-t"><form class="carte" data-toast="Maquette : l'annonce partirait maintenant.">
+  <h2 id="fen-t">Envoyer cette annonce ?</h2>
+  <p id="fen-recap"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ligne" type="button" data-ferme>Revenir</button><button class="btn btn-creme" type="submit">Envoyer</button></div>
+</form></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-a" hidden>Annuler</button></div>
+
+<script src="admin.js?v=1"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
